@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>WebMCP fixture after schema change</title></head>
+<body>
+  <h1>WebMCP fixture, schema changed</h1>
+  <p>This page installs the same fake document.modelContext, then changes send_reply after load.</p>
+  <form toolname="save_search" tooldescription="Save the current search">
+    <label>Name <input name="name" required toolparamdescription="Saved search name"></label>
+    <button type="submit">Save</button>
+  </form>
+  <script src="fake-model-context.js"></script>
+  <script>window.addEventListener('load', () => setTimeout(() => window.__webmcpChangeReply(), 50));</script>
+</body>
+</html>

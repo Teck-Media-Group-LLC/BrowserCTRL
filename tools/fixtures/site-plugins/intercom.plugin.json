@@ -1,0 +1,669 @@
+{
+  "format": "browserctrl-site-plugin",
+  "schemaVersion": 1,
+  "id": "intercom",
+  "version": "1.0.0",
+  "title": "Intercom conversations",
+  "siteScope": [
+    "https://app.intercom.com"
+  ],
+  "ranking": "v1",
+  "elements": {
+    "inbox": {
+      "description": "Inbox workspace",
+      "container": null,
+      "frame": {
+        "kind": "top"
+      },
+      "signals": [
+        {
+          "kind": "role_name",
+          "role": "region",
+          "name": "Inbox"
+        },
+        {
+          "kind": "attribute",
+          "name": "data-testid",
+          "value": "inbox"
+        }
+      ],
+      "cssFallback": "[data-testid=\"inbox\"]"
+    },
+    "conversation_list": {
+      "description": "Conversation results",
+      "container": "inbox",
+      "signals": [
+        {
+          "kind": "role_name",
+          "role": "list",
+          "name": "Conversations"
+        },
+        {
+          "kind": "attribute",
+          "name": "data-testid",
+          "value": "conversation-list"
+        }
+      ],
+      "cssFallback": "[data-testid=\"conversation-list\"]"
+    },
+    "search": {
+      "description": "Conversation search field",
+      "container": "inbox",
+      "signals": [
+        {
+          "kind": "role_name",
+          "role": "searchbox",
+          "name": "Search conversations"
+        },
+        {
+          "kind": "attribute",
+          "name": "data-testid",
+          "value": "conversation-search"
+        }
+      ],
+      "cssFallback": "[data-testid=\"conversation-search\"]"
+    },
+    "conversation_result": {
+      "description": "Exactly named conversation result",
+      "container": "conversation_list",
+      "signals": [
+        {
+          "kind": "role_name",
+          "role": "link",
+          "name": {
+            "param": "query"
+          },
+          "required": true
+        },
+        {
+          "kind": "attribute",
+          "name": "data-testid",
+          "value": "conversation-row"
+        },
+        {
+          "kind": "text",
+          "value": {
+            "param": "query"
+          }
+        }
+      ],
+      "cssFallback": "a[data-testid=\"conversation-row\"]"
+    },
+    "conversation": {
+      "description": "Currently open conversation",
+      "container": "inbox",
+      "signals": [
+        {
+          "kind": "role_name",
+          "role": "region",
+          "name": "Conversation"
+        },
+        {
+          "kind": "attribute",
+          "name": "data-testid",
+          "value": "conversation"
+        }
+      ],
+      "cssFallback": "[data-testid=\"conversation\"]"
+    },
+    "conversation_identity": {
+      "description": "Stable conversation identity shown in its header",
+      "container": "conversation",
+      "signals": [
+        {
+          "kind": "label",
+          "value": "Conversation identity"
+        },
+        {
+          "kind": "attribute",
+          "name": "data-testid",
+          "value": "conversation-identity"
+        }
+      ],
+      "cssFallback": "[data-testid=\"conversation-identity\"]"
+    },
+    "composer": {
+      "description": "Message composer shared by reply and note modes",
+      "container": "conversation",
+      "signals": [
+        {
+          "kind": "role_name",
+          "role": "textbox",
+          "name": "Message"
+        },
+        {
+          "kind": "label",
+          "value": "Message"
+        },
+        {
+          "kind": "attribute",
+          "name": "data-testid",
+          "value": "composer-text-area"
+        }
+      ],
+      "cssFallback": "[data-testid=\"composer-text-area\"]"
+    },
+    "mode_menu": {
+      "description": "Message type button displaying Reply or Note",
+      "container": "conversation",
+      "signals": [
+        {
+          "kind": "role_name",
+          "role": "button",
+          "name": "Message type"
+        },
+        {
+          "kind": "attribute",
+          "name": "data-testid",
+          "value": "composer-mode"
+        }
+      ],
+      "cssFallback": "[data-testid=\"composer-mode\"]"
+    },
+    "reply_mode": {
+      "description": "Reply option in the message type menu",
+      "container": "conversation",
+      "signals": [
+        {
+          "kind": "role_name",
+          "role": "menuitem",
+          "name": "Reply",
+          "required": true
+        },
+        {
+          "kind": "attribute",
+          "name": "data-testid",
+          "value": "composer-mode-reply"
+        }
+      ],
+      "cssFallback": "[data-testid=\"composer-mode-reply\"]"
+    },
+    "note_mode": {
+      "description": "Internal note option",
+      "container": "conversation",
+      "signals": [
+        {
+          "kind": "role_name",
+          "role": "menuitem",
+          "name": "Note",
+          "required": true
+        },
+        {
+          "kind": "attribute",
+          "name": "data-testid",
+          "value": "composer-mode-note"
+        }
+      ],
+      "cssFallback": "[data-testid=\"composer-mode-note\"]"
+    },
+    "send": {
+      "description": "Send customer reply",
+      "container": "conversation",
+      "signals": [
+        {
+          "kind": "role_name",
+          "role": "button",
+          "name": "Send",
+          "required": true
+        },
+        {
+          "kind": "text",
+          "value": "Send"
+        },
+        {
+          "kind": "attribute",
+          "name": "data-testid",
+          "value": "composer-send"
+        }
+      ],
+      "cssFallback": "button[data-testid=\"composer-send\"]"
+    },
+    "note_send": {
+      "description": "Add internal note",
+      "container": "conversation",
+      "signals": [
+        {
+          "kind": "role_name",
+          "role": "button",
+          "name": "Add note",
+          "required": true
+        },
+        {
+          "kind": "attribute",
+          "name": "data-testid",
+          "value": "composer-add-note"
+        }
+      ],
+      "cssFallback": "button[data-testid=\"composer-add-note\"]"
+    },
+    "reply_log": {
+      "description": "Persisted replies, excluding the composer",
+      "container": "conversation",
+      "signals": [
+        {
+          "kind": "role_name",
+          "role": "log",
+          "name": "Replies"
+        },
+        {
+          "kind": "attribute",
+          "name": "data-testid",
+          "value": "reply-log"
+        }
+      ],
+      "cssFallback": "[data-testid=\"reply-log\"]"
+    },
+    "note_log": {
+      "description": "Persisted internal notes, excluding the composer",
+      "container": "conversation",
+      "signals": [
+        {
+          "kind": "role_name",
+          "role": "log",
+          "name": "Internal notes"
+        },
+        {
+          "kind": "attribute",
+          "name": "data-testid",
+          "value": "note-log"
+        }
+      ],
+      "cssFallback": "[data-testid=\"note-log\"]"
+    }
+  },
+  "verbs": {
+    "reply": {
+      "description": "Send a customer reply in the current conversation.",
+      "params": {
+        "text": {
+          "type": "string",
+          "description": "Reply body",
+          "required": true,
+          "sensitive": true,
+          "allowSecret": false,
+          "minLength": 1,
+          "maxLength": 20000
+        }
+      },
+      "sensitive": true,
+      "identityElements": [
+        "conversation_identity"
+      ],
+      "guards": [
+        {
+          "tool": "read_field_value",
+          "element": "composer",
+          "path": "value",
+          "op": "equals",
+          "value": ""
+        }
+      ],
+      "steps": [
+        {
+          "key": "open_mode",
+          "tool": "click_element",
+          "element": "mode_menu",
+          "args": {},
+          "sensitive": false,
+          "after": [
+            {
+              "tool": "resolve_target",
+              "element": "reply_mode",
+              "path": "unique",
+              "op": "equals",
+              "value": true
+            }
+          ]
+        },
+        {
+          "key": "select_reply",
+          "tool": "click_element",
+          "element": "reply_mode",
+          "args": {},
+          "sensitive": false,
+          "after": [
+            {
+              "tool": "read_field_value",
+              "element": "mode_menu",
+              "path": "value",
+              "op": "equals",
+              "value": "Reply"
+            }
+          ]
+        },
+        {
+          "key": "type_reply",
+          "tool": "type_text",
+          "element": "composer",
+          "args": {
+            "text": {
+              "param": "text"
+            },
+            "mode": "replace"
+          },
+          "sensitive": false,
+          "after": [
+            {
+              "tool": "read_field_value",
+              "element": "composer",
+              "path": "value",
+              "op": "equals",
+              "value": {
+                "param": "text"
+              }
+            }
+          ]
+        },
+        {
+          "key": "send_reply",
+          "tool": "click_element",
+          "element": "send",
+          "args": {},
+          "sensitive": true,
+          "before": [
+            {
+              "tool": "read_field_value",
+              "element": "mode_menu",
+              "path": "value",
+              "op": "equals",
+              "value": "Reply"
+            },
+            {
+              "tool": "read_field_value",
+              "element": "composer",
+              "path": "value",
+              "op": "equals",
+              "value": {
+                "param": "text"
+              }
+            }
+          ],
+          "after": [
+            {
+              "tool": "get_page_text",
+              "element": "reply_log",
+              "path": "text",
+              "op": "newIncludes",
+              "value": {
+                "param": "text"
+              }
+            },
+            {
+              "tool": "read_field_value",
+              "element": "composer",
+              "path": "value",
+              "op": "equals",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "key": "verify_reply",
+          "checks": [
+            {
+              "tool": "read_field_value",
+              "element": "mode_menu",
+              "path": "value",
+              "op": "equals",
+              "value": "Reply"
+            }
+          ]
+        }
+      ],
+      "postconditions": [
+        {
+          "tool": "get_page_text",
+          "element": "reply_log",
+          "path": "text",
+          "op": "newIncludes",
+          "value": {
+            "param": "text"
+          }
+        },
+        {
+          "tool": "read_field_value",
+          "element": "composer",
+          "path": "value",
+          "op": "equals",
+          "value": ""
+        }
+      ]
+    },
+    "add_note": {
+      "description": "Add an internal note to the current conversation.",
+      "params": {
+        "text": {
+          "type": "string",
+          "description": "Internal note body",
+          "required": true,
+          "sensitive": true,
+          "allowSecret": false,
+          "minLength": 1,
+          "maxLength": 20000
+        }
+      },
+      "sensitive": true,
+      "identityElements": [
+        "conversation_identity"
+      ],
+      "guards": [
+        {
+          "tool": "read_field_value",
+          "element": "composer",
+          "path": "value",
+          "op": "equals",
+          "value": ""
+        }
+      ],
+      "steps": [
+        {
+          "key": "open_mode",
+          "tool": "click_element",
+          "element": "mode_menu",
+          "args": {},
+          "sensitive": false,
+          "after": [
+            {
+              "tool": "resolve_target",
+              "element": "note_mode",
+              "path": "unique",
+              "op": "equals",
+              "value": true
+            }
+          ]
+        },
+        {
+          "key": "select_note",
+          "tool": "click_element",
+          "element": "note_mode",
+          "args": {},
+          "sensitive": false,
+          "after": [
+            {
+              "tool": "read_field_value",
+              "element": "mode_menu",
+              "path": "value",
+              "op": "equals",
+              "value": "Note"
+            }
+          ]
+        },
+        {
+          "key": "type_note",
+          "tool": "type_text",
+          "element": "composer",
+          "args": {
+            "text": {
+              "param": "text"
+            },
+            "mode": "replace"
+          },
+          "sensitive": false,
+          "after": [
+            {
+              "tool": "read_field_value",
+              "element": "composer",
+              "path": "value",
+              "op": "equals",
+              "value": {
+                "param": "text"
+              }
+            }
+          ]
+        },
+        {
+          "key": "save_note",
+          "tool": "click_element",
+          "element": "note_send",
+          "args": {},
+          "sensitive": true,
+          "before": [
+            {
+              "tool": "read_field_value",
+              "element": "mode_menu",
+              "path": "value",
+              "op": "equals",
+              "value": "Note"
+            },
+            {
+              "tool": "read_field_value",
+              "element": "composer",
+              "path": "value",
+              "op": "equals",
+              "value": {
+                "param": "text"
+              }
+            }
+          ],
+          "after": [
+            {
+              "tool": "get_page_text",
+              "element": "note_log",
+              "path": "text",
+              "op": "newIncludes",
+              "value": {
+                "param": "text"
+              }
+            },
+            {
+              "tool": "read_field_value",
+              "element": "composer",
+              "path": "value",
+              "op": "equals",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "key": "verify_note",
+          "checks": [
+            {
+              "tool": "read_field_value",
+              "element": "mode_menu",
+              "path": "value",
+              "op": "equals",
+              "value": "Note"
+            }
+          ]
+        }
+      ],
+      "postconditions": [
+        {
+          "tool": "get_page_text",
+          "element": "note_log",
+          "path": "text",
+          "op": "newIncludes",
+          "value": {
+            "param": "text"
+          }
+        },
+        {
+          "tool": "read_field_value",
+          "element": "composer",
+          "path": "value",
+          "op": "equals",
+          "value": ""
+        }
+      ]
+    },
+    "open_conversation": {
+      "description": "Search and open one exactly named conversation.",
+      "params": {
+        "query": {
+          "type": "string",
+          "description": "Exact accessible conversation result name",
+          "required": true,
+          "sensitive": true,
+          "allowSecret": false,
+          "minLength": 1,
+          "maxLength": 240
+        }
+      },
+      "sensitive": false,
+      "identityElements": [],
+      "guards": [
+        {
+          "tool": "resolve_target",
+          "element": "conversation_list",
+          "path": "unique",
+          "op": "equals",
+          "value": true
+        }
+      ],
+      "steps": [
+        {
+          "key": "search_conversation",
+          "tool": "type_text",
+          "element": "search",
+          "args": {
+            "text": {
+              "param": "query"
+            },
+            "mode": "replace"
+          },
+          "sensitive": false,
+          "after": [
+            {
+              "tool": "read_field_value",
+              "element": "search",
+              "path": "value",
+              "op": "equals",
+              "value": {
+                "param": "query"
+              }
+            }
+          ]
+        },
+        {
+          "key": "open_result",
+          "tool": "click_element",
+          "element": "conversation_result",
+          "args": {},
+          "sensitive": false,
+          "after": [
+            {
+              "tool": "read_field_value",
+              "element": "conversation_identity",
+              "path": "value",
+              "op": "equals",
+              "value": {
+                "param": "query"
+              }
+            }
+          ]
+        }
+      ],
+      "postconditions": [
+        {
+          "tool": "read_field_value",
+          "element": "conversation_identity",
+          "path": "value",
+          "op": "equals",
+          "value": {
+            "param": "query"
+          }
+        }
+      ]
+    }
+  }
+}

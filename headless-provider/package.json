@@ -1,0 +1,25 @@
+{
+  "name": "browserctrl-headless-provider",
+  "version": "2.56.1",
+  "description": "Isolated headless Chrome execution provider for BrowserCTRL.",
+  "type": "module",
+  "main": "index.js",
+  "bin": {
+    "browserctrl-headless": "./index.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "smoke": "node test/live-smoke.mjs",
+    "smoke:broker": "node test/broker-smoke.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.62.0",
+    "ws": "^8.16.0"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Teck-Media-Group-LLC/BrowserCTRL.git",
+    "directory": "headless-provider"
+  }
+}

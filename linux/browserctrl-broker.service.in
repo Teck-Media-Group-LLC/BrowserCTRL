@@ -1,0 +1,23 @@
+# BrowserCTRL broker — systemd user service (Linux analog of mac-app/).
+# Template: install.sh substitutes @NODE@ and @REPO@ and installs to
+# ~/.config/systemd/user/browserctrl-broker.service.
+#
+# The broker is single-instance (lockfile + takeover, race-tested): if an
+# mcp-server already auto-spawned one, this unit exits non-zero and systemd
+# retries a few times, then waits for the next login/start.
+
+[Unit]
+Description=BrowserCTRL broker (MCP browser-extension bridge)
+After=network.target
+# Don't loop forever if another broker legitimately holds the lock.
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+ExecStart=@NODE@ "@REPO@/broker/index.js" --foreground
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

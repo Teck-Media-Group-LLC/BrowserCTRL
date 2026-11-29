@@ -1,0 +1,17 @@
+{
+  "name": "browserctrl-benchmark",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "setup": "node setup.mjs",
+    "smoke": "node run.mjs --task-id 29",
+    "smoke:headless": "node run-headless.mjs --task-id 151",
+    "stable": "node run.mjs --task-set stable-readonly",
+    "accuracy-stress": "node run.mjs --task-set accuracy-stress",
+    "run": "node run.mjs",
+    "repeat": "node repeat.mjs",
+    "travel": "node run.mjs --scenario scenarios/belize-january-2027.json --timeout 1800"
+  }
+}

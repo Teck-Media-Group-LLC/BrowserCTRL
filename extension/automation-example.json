@@ -1,0 +1,22 @@
+{
+  "flowFormat": 1,
+  "executionMode": "automation-v1",
+  "name": "example-check-form",
+  "description": "Authoring template: replace the example URL and selectors with your own controlled page before running.",
+  "params": { "record": { "description": "Record ID" } },
+  "bindings": { "entry": { "url": "https://example.com/records/{{record}}" } },
+  "guards": [
+    { "target": "entry", "tool": "get_page_text", "args": { "selector": "[data-record-id]" }, "path": "text", "op": "equals", "value": "{{record}}", "message": "Record identity does not match." }
+  ],
+  "steps": [
+    {
+      "key": "enable-notifications",
+      "label": "Enable notifications",
+      "target": "entry",
+      "tool": "set_checkbox",
+      "args": { "query": "Email notifications", "checked": true, "inputMode": "trusted" },
+      "skipIf": [{ "target": "entry", "tool": "get_page_text", "args": { "selector": "#notification-status" }, "path": "text", "op": "equals", "value": "Enabled" }],
+      "after": [{ "target": "entry", "tool": "get_page_text", "args": { "selector": "#notification-status" }, "path": "text", "op": "equals", "value": "Enabled" }]
+    }
+  ]
+}

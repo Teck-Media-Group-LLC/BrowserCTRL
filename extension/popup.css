@@ -1,0 +1,10 @@
+/* Popup specifics. Shared tokens and components live in ui/. */
+body { width: 360px; }
+.content { padding: var(--sp-3); gap: var(--sp-3); }
+.review-link { text-decoration: none; color: inherit; }
+.review-link:hover { background: var(--warn-wash); }
+.rec-line { display: flex; justify-content: space-between; gap: var(--sp-2); font-size: 13px; }
+.rec-line span:last-child { color: var(--ink); text-align: right; overflow-wrap: anywhere; }
+#rec-status.recording { color: var(--danger); font-weight: 650; }
+#rec-card h2 { font-size: 14px; }
+.card b { color: var(--ink); }

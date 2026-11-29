@@ -1,0 +1,24 @@
+{
+  "id": "belize-january-2027",
+  "benchmark": "BrowserCTRL-Travel-Scenarios",
+  "starting_url": "https://www.google.com/travel/flights",
+  "allowed_sites": [
+    "google.com/travel/flights",
+    "kayak.com",
+    "expedia.com",
+    "aa.com",
+    "delta.com",
+    "united.com",
+    "southwest.com",
+    "booking.com",
+    "hotels.com",
+    "tripadvisor.com",
+    "viator.com",
+    "getyourguide.com",
+    "rentalcars.com",
+    "budget.com",
+    "avis.com",
+    "hertz.com"
+  ],
+  "query": "Plan a solo seven-night Belize trip in January 2027 from Orlando International Airport (MCO), with flexible dates chosen for the cheapest reasonable economy itinerary. Sample at least five distinct seven-night January date windows before calling one the lowest found. Compare live, currently displayed prices across at least three flight options or airlines, three hotels, three excursions, and three car-rental options when sites expose them. Select a recommended combination under a total trip budget of $5,000. Do not book, reserve, sign in, or enter payment details. Every row described as a live quote must include a source URL from a page actually opened during this run; do not claim a category is researched when no tool call visited that category's vendor. Record exact travel dates, vendor, displayed price, whether taxes/fees are included when shown, source URL, and retrieval time. If a category cannot be priced because a site blocks access or January inventory is unavailable, report the blocker and use a clearly labelled planning estimate rather than inventing a live quote. Before answering, audit every price against the browser trace and remove unsupported values. Return a concise itinerary plus comparison tables and a budget total in Markdown."
+}

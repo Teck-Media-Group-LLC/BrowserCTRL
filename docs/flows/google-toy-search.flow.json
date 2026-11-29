@@ -1,0 +1,43 @@
+{
+  "flowFormat": 1,
+  "name": "google-toy-search-smoke-20260919",
+  "description": "Replay a recorded Google toy search using a semantic target and a parameter; stop at search results.",
+  "origin": "https://www.google.com",
+  "startUrl": "https://www.google.com/",
+  "browserctrlMinVersion": "2.37.0",
+  "params": {
+    "query": {
+      "description": "Harmless toy search term",
+      "example": "wooden toy train",
+      "required": true
+    }
+  },
+  "steps": [
+    {
+      "tool": "create_tab_and_wait",
+      "args": {
+        "url": "{{startUrl}}"
+      },
+      "saveAs": "tab"
+    },
+    {
+      "tool": "type_and_submit",
+      "args": {
+        "query": "^Search$",
+        "text": "{{query}}"
+      },
+      "expect": {
+        "urlIncludes": "/search?",
+        "textVisible": "Search Results"
+      }
+    }
+  ],
+  "lessons": [
+    "Ground Search semantically; never replay the recorded textarea id or tracking URL.",
+    "Navigation completion precedes some application rendering; verify result content.",
+    "A recording event trusted flag describes the browser event, not whether a human initiated the workflow."
+  ],
+  "capturedAt": "2026-09-19",
+  "verifiedAt": "2026-09-19",
+  "verifiedBy": "Codex orchestrator; live Chrome recording and parameterized replay"
+}

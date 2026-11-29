@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>BrowserCTRL self-test fixture</title>
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 20px; }
+  section { border: 1px solid #ccc; padding: 12px; margin: 12px 0; }
+  h2 { font-size: 13px; color: #666; margin: 0 0 8px; }
+  .menu { position: relative; display: inline-block; }
+  .menu .drop { display: none; position: absolute; background: #eee; padding: 8px; }
+  .menu:hover .drop { display: block; }
+  .card { border: 1px solid #ddd; padding: 8px; margin: 6px 0; display: inline-block; width: 260px; vertical-align: top; }
+  #scroll-box { height: 120px; overflow: auto; border: 1px solid #999; }
+  #scroll-box-content { height: 640px; padding: 8px; }
+</style></head>
+<body>
+  <h1>BrowserCTRL self-test fixture</h1>
+
+  <!-- 0. page + nested-container scrolling -->
+  <section id="t-scroll">
+    <h2>scrolling</h2>
+    <div id="scroll-box">
+      <div id="scroll-box-content">Scrollable container<div style="margin-top:560px">Container bottom</div></div>
+    </div>
+  </section>
+
+  <!-- 0b. page-owned context menu opened by right-click -->
+  <section id="t-context-click">
+    <h2>context click</h2>
+    <button id="context-click-target">Right-click target</button>
+    <div id="custom-context-menu" role="menu" hidden><button role="menuitem">Custom menu action</button></div>
+    <output id="context-click-result"></output>
+    <script>
+      let contextClickCount = 0;
+      document.getElementById('context-click-target').addEventListener('contextmenu', (event) => {
+        event.preventDefault();
+        contextClickCount += 1;
+        document.getElementById('custom-context-menu').hidden = false;
+        document.getElementById('context-click-result').textContent = `Context menu opened ${contextClickCount}`;
+      });
+    </script>
+  </section>
+
+  <!-- 1. accName: label wrapping its own input must NOT triple -->
+  <section id="t-accname">
+    <h2>accname</h2>
+    <form>
+      <label>Customer name: <input name="custname"></label>
+      <label>E-mail: <input type="email" name="email"></label>
+    </form>
+  </section>
+
+  <!-- 2. logical-control dedup: three links to ONE href = one control -->
+  <section id="t-dedup">
+    <h2>dedup</h2>
+    <a href="/video/42" aria-label="Study Session lofi"><img alt="" width="40" height="30"></a>
+    <a href="/video/42">Study Session lofi</a>
+    <a href="/video/42">Study Session lofi 1 hour</a>
+  </section>
+
+  <!-- 3. CSS :hover dropdown: hidden until real hover -->
+  <section id="t-hover">
+    <h2>hover</h2>
+    <div class="menu"><button id="trigger">Products</button>
+      <div class="drop"><a href="#" id="hidden-item">Widget Pro</a></div></div>
+  </section>
+
+  <!-- 4. product cards for scan_products -->
+  <section id="t-products">
+    <h2>products</h2>
+    <div class="card"><h3>Organic Bananas</h3><div>$0.59 27.6¢/lb</div><div>Sold by Walmart</div>
+      <button aria-label="Add to cart - Organic Bananas">Add</button></div>
+    <div class="card"><h3>Jasmine Rice 25 lb Bag</h3><div>$49.99</div><div>Sold by Cravers Best</div>
+      <button aria-label="Add to cart - Jasmine Rice 25 lb Bag">Add</button></div>
+  </section>
+
+  <!-- 4b. compact named-fact extraction (visible labels + JSON-LD) -->
+  <section id="t-facts">
+    <h2>fact extraction</h2>
+    <dl>
+      <dt>Director</dt><dd>Ada Director</dd>
+      <dt>Stars</dt><dd>Actor One</dd><dd>Actor Two</dd><dd>Actor Three</dd>
+      <dt>IMDb RATING</dt><dd>8.7</dd><dd>/10</dd>
+      <dt>User reviews</dt><dd>9.4K</dd>
+    </dl>
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"Movie","director":{"@type":"Person","name":"Ada Director"},"actor":[{"name":"Actor One"},{"name":"Actor Two"},{"name":"Actor Three"}],"aggregateRating":{"ratingValue":8.7,"ratingCount":321000,"reviewCount":9400}}
+    </script>
+  </section>
+
+  <!-- 4c. outline and bounded document-reading fixture -->
+  <section id="t-document-range">
+    <h2>Reference Guide</h2>
+    <p>Overview text outside the requested range.</p>
+    <h3>Adding References</h3>
+    <p>Use the connector or enter an identifier.</p>
+    <h3>Editing References</h3>
+    <p>Editing details must not appear in the bounded adding range.</p>
+  </section>
+
+  <!-- 5. consent wall in a shadow root with an acknowledge-only button -->
+  <section id="t-consent"><h2>consent</h2><div id="cmp-host"></div></section>
+  <script>
+    const host = document.getElementById('cmp-host').attachShadow({ mode: 'open' });
+    host.innerHTML = '<div class="mol-ads-cmp">This site and its partners use cookies and similar technologies. ' +
+      '<button class="mol-ads-cmp--btn-primary">Got it</button></div>';
+  </script>
+
+  <!-- 7. semantic diff: clicking Reveal inserts new actionable buttons -->
+  <section id="t-diff">
+    <h2>diff</h2>
+    <button id="reveal">Reveal options</button>
+    <div id="revealed" style="display:none">
+      <button>Confirm order</button><button>Cancel order</button>
+    </div>
+    <script>
+      document.getElementById('reveal').addEventListener('click', () => {
+        document.getElementById('revealed').style.display = 'block';
+      });
+    </script>
+  </section>
+
+  <!-- 6. context: calendar-like grid, cells named by a child aria-label -->
+  <section id="t-context" role="grid" aria-label="August 2026">
+    <h2>context</h2>
+    <div role="button" tabindex="0"><span aria-label="Friday, August 1, 2026">1</span></div>
+    <div role="button" tabindex="0"><span aria-label="Saturday, August 2, 2026">2</span></div>
+  </section>
+
+  <!-- 8. small-model ergonomics: query-first atomic submit + key targeting -->
+  <section id="t-small-model">
+    <h2>small-model ergonomics</h2>
+    <form id="small-model-form">
+      <label>Small-model search <input name="small-model-search"></label>
+      <button type="submit">Run small-model search</button>
+    </form>
+    <label>Keyboard target <input name="keyboard-target"></label>
+    <output id="small-model-result" aria-live="polite"></output>
+    <script>
+      document.getElementById('small-model-form').addEventListener('submit', (event) => {
+        event.preventDefault();
+        const value = event.currentTarget.elements['small-model-search'].value;
+        document.getElementById('small-model-result').textContent = `Submitted: ${value}`;
+      });
+      document.querySelector('[name="keyboard-target"]').addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') document.getElementById('small-model-result').textContent = 'Escape received';
+      });
+    </script>
+  </section>
+
+  <!-- 9. SPA route + delayed nested open-shadow result. The component is
+       initialized from this static fixture on every load, so the bridge
+       self-test remains reproducible after a browser reload. -->
+  <section id="t-shadow-spa">
+    <h2>shadow SPA</h2>
+    <div id="shadow-spa-host"></div>
+    <script>
+      (() => {
+        const host = document.getElementById('shadow-spa-host');
+        const root = host.attachShadow({ mode: 'open' });
+        root.innerHTML = '<section><button id="shadow-spa-search">Open shadow search</button>' +
+          '<output id="shadow-spa-status"></output><div id="shadow-spa-late-host"></div>' +
+          '<span style="display:none">Hidden shadow sentinel</span></section>';
+        root.getElementById('shadow-spa-search').addEventListener('click', () => {
+          history.pushState({ shadowSpa: true }, '', '#shadow-spa-results');
+          // Attach the nested root after the action result returns. This
+          // exercises the text wait's late-root discovery instead of relying
+          // on the initial shadow-root inventory.
+          setTimeout(() => {
+            const lateHost = root.getElementById('shadow-spa-late-host');
+            const lateRoot = lateHost.shadowRoot || lateHost.attachShadow({ mode: 'open' });
+            lateRoot.innerHTML = '<section><output id="shadow-spa-result">No results found</output>' +
+              '<input aria-label="Shadow recording query" type="text">' +
+              '<input aria-label="Shadow test password" type="password">' +
+              '<button id="shadow-spa-clear">Clear shadow search</button></section>';
+            lateRoot.getElementById('shadow-spa-clear').addEventListener('click', () => {
+              setTimeout(() => { lateRoot.getElementById('shadow-spa-result').textContent = ''; }, 300);
+            });
+          }, 600);
+        });
+      })();
+    </script>
+  </section>
+
+  <!-- 10. action-compatible targeting: duplicate label text must not make a
+       checkbox action ambiguous with its decorative descendants. -->
+  <section id="t-action-compatible">
+    <h2>action-compatible targeting</h2>
+    <label style="cursor:pointer">
+      <input type="checkbox" name="enable-streaming" style="opacity:0;position:absolute">
+      <span style="cursor:pointer">Enable streaming</span>
+    </label>
+    <span style="cursor:pointer">Enable streaming</span>
+    <i style="cursor:pointer">warning_amber</i>
+    <div id="aria-streaming" role="switch" aria-checked="true" tabindex="0">Enable ARIA streaming</div>
+    <label>Delivery speed
+      <select name="delivery-speed"><option value="standard">Standard</option><option value="express" selected>Express</option></select>
+    </label>
+    <div contenteditable="true">Editable note</div>
+    <script>
+      document.getElementById('aria-streaming').addEventListener('click', (event) => {
+        const on = event.currentTarget.getAttribute('aria-checked') === 'true';
+        event.currentTarget.setAttribute('aria-checked', String(!on));
+      });
+    </script>
+    <nav aria-label="Dense settings navigation">
+      <a href="#overview-settings-context">Overview</a>
+      <a href="#target-settings">Target Settings</a>
+    </nav>
+  </section>
+
+  <!-- 10. live-benchmark regressions: ARIA wrapper vs nested editable,
+       pointer result container vs native link, and tracking-only href dupes. -->
+  <section id="t-semantic-descendants">
+    <h2>semantic descendants</h2>
+    <form id="wrapped-search-form">
+      <div role="combobox" aria-label="Wrapped search">
+        <input aria-label="Wrapped search" name="wrapped-search">
+      </div>
+      <button type="submit">Submit wrapped search</button>
+    </form>
+    <output id="wrapped-search-result"></output>
+    <ul>
+      <li tabindex="0" style="cursor:pointer" aria-label="Benchmark Result 2026">
+        <a href="#benchmark-native-result">Benchmark Result</a>
+      </li>
+    </ul>
+    <a href="/selftest.html?ref_=image#tracking-one" aria-label="Tracking Destination">Tracking Destination</a>
+    <a href="/selftest.html?ref_=title#tracking-two" aria-label="Tracking Destination">Tracking Destination</a>
+    <script>
+      document.getElementById('wrapped-search-form').addEventListener('submit', (event) => {
+        event.preventDefault();
+        document.getElementById('wrapped-search-result').textContent =
+          `Wrapped submitted: ${event.currentTarget.elements['wrapped-search'].value}`;
+      });
+    </script>
+  </section>
+  <!-- Recording-isolation harness. The server only releases this event after
+       the test asks it to; the page itself changes a field and then crosses
+       from 127.0.0.1 to localhost in the SAME tab. This simulates admission
+       scope only; it is not evidence that a physical person typed. -->
+  <section id="t-recording-isolation">
+    <h2>recording isolation</h2>
+    <label>Fixture demonstration value <input id="recording-fixture-input" aria-label="Fixture demonstration value"></label>
+    <output id="recording-fixture-status"></output>
+  </section>
+  <script>
+    (() => {
+      let consumed = false;
+      const poll = async () => {
+        if (consumed) return;
+        try {
+          const response = await fetch('/recording-event', { cache: 'no-store' });
+          const payload = await response.json();
+          if (!payload?.fire) return;
+          consumed = true;
+          const input = document.getElementById('recording-fixture-input');
+          input.value = 'fixture-demonstration-value';
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+          document.getElementById('recording-fixture-status').textContent = 'Fixture event applied';
+          if (payload.crossOrigin && location.hostname !== 'localhost') {
+            setTimeout(() => { location.href = `http://localhost:${location.port}${location.pathname}?recording-continued=1`; }, 250);
+          }
+        } catch {}
+      };
+      setInterval(poll, 120);
+      poll();
+    })();
+  </script>
+</body></html>

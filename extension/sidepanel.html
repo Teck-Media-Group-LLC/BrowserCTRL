@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BrowserCTRL</title>
+<link rel="stylesheet" href="ui/tokens.css"><link rel="stylesheet" href="ui/components.css"><link rel="stylesheet" href="sidepanel.css"></head>
+<body>
+  <header class="app-head">
+    <img class="logo" src="icons/icon32.png" alt="">
+    <div><div class="ttl">BrowserCTRL</div><div class="sub">Side panel</div></div>
+    <span class="sp"></span>
+    <span id="connection" class="pill">Connecting</span>
+    <button id="storage-settings" class="btn ghost sm" type="button" aria-label="Settings"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></button>
+  </header>
+  <nav class="nav" aria-label="BrowserCTRL sections">
+    <button id="home-nav" type="button" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Home</button>
+    <button id="plugins-nav" type="button"><svg class="i" aria-hidden="true"><use href="#i-puzzle"/></svg>Reviews<span id="review-count" class="count" hidden></span></button>
+    <button id="sessions-nav" type="button"><svg class="i" aria-hidden="true"><use href="#i-bot"/></svg>Agents</button>
+    <button id="workflows-nav" type="button"><svg class="i" aria-hidden="true"><use href="#i-flow"/></svg>Workflows</button>
+  </nav>
+  <div id="bc-status" class="bc-status" role="status" aria-live="polite"></div>
+
+  <main id="home" class="content" aria-labelledby="home-title">
+    <section class="card stack-s" id="home-status">
+      <h1 id="home-title" tabindex="-1">Checking...</h1>
+      <p id="home-sub" class="muted"></p>
+      <div class="btn-row" id="home-actions"></div>
+    </section>
+    <section id="home-teach" class="card row" aria-label="Teach by recording">
+      <svg class="i lg" aria-hidden="true"><use href="#i-rec"/></svg>
+      <div class="grow"><span id="home-teach-text" class="t">Not recording</span></div>
+      <button id="home-teach-btn" class="btn sm" type="button">Teach by recording</button>
+    </section>
+    <section id="setup-card" class="card stack" hidden aria-labelledby="setup-title">
+      <h2 id="setup-title">Let's get you set up</h2>
+      <p class="muted">Three short steps. BrowserCTRL lets AI agents use your browser, and you stay in charge.</p>
+      <ol class="steps">
+        <li><div><b>Connect</b><p class="t-small muted">Paste the pairing code from your agent app. It proves only your agent app can drive this browser.</p></div></li>
+        <li><div><b>Choose where agents can work</b><p class="t-small muted">Pick the websites agents may use. You can change this any time in Settings.</p></div></li>
+        <li><div><b>Try it</b><p class="t-small muted">Ask your agent to open a page. It will show up under Working right now.</p></div></li>
+      </ol>
+      <div>
+        <label class="fld" for="setup-code">Pairing code</label>
+        <input id="setup-code" type="text" autocomplete="off" spellcheck="false" placeholder="Paste it here" aria-describedby="setup-code-hint setup-error">
+        <p id="setup-code-hint" class="hint">Where do I find it? It is the <span class="mono">extensionToken</span> value in <span class="mono">~/.browserctrl/broker.json</span> on the computer running your agent app.</p>
+        <p id="setup-error" class="field-error" role="alert"></p>
+      </div>
+      <div class="btn-row"><button id="setup-connect" class="btn primary" type="button">Connect</button><button id="setup-sites" class="btn" type="button"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg>Choose websites</button></div>
+    </section>
+    <section aria-labelledby="needs-title" id="needs-section">
+      <h2 id="needs-title" class="eyebrow section-title">Needs you</h2>
+      <div id="home-needs" class="stack-s"></div>
+    </section>
+    <section aria-labelledby="now-title">
+      <h2 id="now-title" class="eyebrow section-title">Working right now</h2>
+      <div id="home-agents"></div>
+    </section>
+    <section aria-labelledby="recent-title" id="recent-section" hidden>
+      <h2 id="recent-title" class="eyebrow section-title">Recent activity</h2>
+      <div class="card flat"><ul id="home-activity" class="timeline"></ul></div>
+      <p class="hint">Since you opened this panel.</p>
+    </section>
+    <div class="card flat"><ul class="list"><li><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><div class="grow"><span class="t">Website access</span><span id="home-access" class="s">Not loaded yet</span></div><button id="home-access-change" class="btn sm" type="button">Change</button></li></ul></div>
+  </main>
+
+  <main id="plugins" class="content" hidden>
+    <div id="plugin-list-view" class="stack">
+      <div class="row"><h1 id="plugins-title" tabindex="-1">Reviews</h1><span class="sp"></span><button id="plugins-refresh" class="btn sm" type="button">Refresh</button></div>
+      <p class="muted">A site plugin teaches agents one website. Nothing a plugin can do is allowed until you approve it here.</p>
+      <h2 class="eyebrow" id="plugin-pending-title">Waiting for you</h2>
+      <div id="plugin-pending" class="stack-s"></div>
+      <h2 class="eyebrow">Approved plugins</h2>
+      <div id="plugin-active"></div>
+      <details id="native-section"><summary>Tools built into websites</summary><div class="body">
+        <p class="muted">Some sites offer their own tools to agents. Each one needs your OK, and again if the site changes it. Buttons that look destructive still ask you.</p>
+        <div id="native-tools" class="stack-s"></div>
+        <div>
+          <label class="fld" for="native-origin">Also look for tools from this website</label>
+          <input id="native-origin" type="text" autocomplete="off" spellcheck="false" placeholder="https://frames.example">
+        </div>
+        <div class="btn-row"><button id="native-include" class="btn" type="button">Include website</button><button id="native-refresh" class="btn" type="button">Look for tools</button></div>
+      </div></details>
+      <details><summary>Past decisions</summary><div class="body"><p class="muted">Approved, rejected and replaced versions. Nothing here can approve anything.</p><div id="plugin-history" class="stack-s"></div></div></details>
+      <details><summary>Fix or add a control (advanced)</summary><div class="body">
+        <p class="muted">Click a control on the page to teach a plugin where it is. This only creates a draft for you to review. It does not approve anything or change what is active. Press Escape on the page to cancel.</p>
+        <div><label class="fld" for="plugin-pick-plugin">Plugin</label><select id="plugin-pick-plugin"></select></div>
+        <div><label class="fld" for="plugin-pick-element">Control name</label><input id="plugin-pick-element" type="text" autocomplete="off" spellcheck="false"><p class="hint">A short lowercase name such as <span class="mono">send_button</span>.</p></div>
+        <button id="plugin-pick" class="btn" type="button"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg>Choose a control on this page</button>
+      </div></details>
+    </div>
+    <section id="plugin-review" aria-labelledby="review-title" hidden></section>
+  </main>
+
+  <main id="sessions" class="content" hidden>
+    <div class="row"><h1 id="sessions-title" tabindex="-1">Agents</h1><span class="sp"></span><button id="sessions-refresh" class="btn sm" type="button">Refresh</button></div>
+    <div class="callout info"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><div>An <b>agent</b> is an AI app you connected, like Claude Code. While it works, it <b>holds</b> the tabs it is using so two agents never fight over one page.</div></div>
+    <div id="session-list" class="stack"></div>
+  </main>
+
+  <main id="workflows" class="content" hidden>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <section class="card stack-s" id="teach-card" aria-labelledby="teach-title">
+      <h2 id="teach-title" tabindex="-1">Teach by recording</h2>
+      <div class="rec-line"><span class="muted">Status</span><span id="teach-status">not recording</span></div>
+      <div class="rec-line" id="teach-count-row" hidden><span class="muted">Events captured</span><span id="teach-count">0</span></div>
+      <div class="rec-line" id="teach-scope-row" hidden><span class="muted">Included tabs</span><span id="teach-scope">0</span></div>
+      <div class="rec-line" id="teach-tab-row" hidden><span class="muted">This tab</span><span id="teach-tab"></span></div>
+      <div class="btn-row"><button id="teach-toggle" class="btn" type="button"><svg class="i" aria-hidden="true"><use href="#i-rec"/></svg><span id="teach-toggle-label">Teach by recording</span></button></div>
+      <form id="teach-form" class="stack-s" hidden>
+        <label class="fld" for="teach-name">Name this recording</label>
+        <input id="teach-name" type="text" autocomplete="off" placeholder="For example: Intercom to HubSpot sync">
+        <div class="btn-row"><button class="btn" type="button" id="teach-cancel">Cancel</button><button class="btn primary" type="submit">Start recording</button></div>
+      </form>
+      <div class="btn-row" id="teach-scope-actions" hidden>
+        <button class="btn sm" id="teach-include-active" type="button">Include this tab</button>
+        <button class="btn sm" id="teach-exclude-active" type="button">Leave this tab out</button>
+      </div>
+      <details id="teach-options"><summary>Recording options</summary><div class="body">
+        <label class="switch" for="teach-shots"><input type="checkbox" id="teach-shots"><span><span class="l">Save page snapshots</span><span class="d">Keeps a picture of the page at each step.</span></span></label>
+        <label class="switch" for="teach-keys"><input type="checkbox" id="teach-keys"><span><span class="l">Record keyboard shortcuts</span><span class="d">Includes keys like Enter and Tab, not what you type in fields.</span></span></label>
+      </div></details>
+    </section>
+    <section class="card stack-s"><div class="row"><h1 id="workflows-title" tabindex="-1">Your workflows</h1><span class="sp"></span><button id="refresh" class="btn sm" type="button">Refresh</button></div><p class="muted">Reusable steps with explicit checks. Progress you can resume.</p>
+      <div class="btn-row"><button id="new" class="btn" type="button">New workflow</button><button id="import-btn" class="btn" type="button">Import package</button><input id="import" type="file" accept=".json,application/json" hidden></div>
+      <div id="library" class="stack-s"></div>
+    </section>
+    <section id="editor-section" class="card stack-s" hidden><h2 id="editor-title">Definition</h2><p id="definition-note" class="muted">Review all actions and literal values. Shared files are untrusted; an integrity digest does not establish authorship.</p>
+      <details id="definition-details" open><summary>Edit as text (advanced)</summary><div class="body">
+        <label class="fld" for="definition">Workflow definition (JSON)</label><textarea id="definition" rows="14" spellcheck="false"></textarea>
+      </div></details>
+      <div class="btn-row"><button id="save" class="btn" type="button">Save definition</button><button id="export" class="btn" type="button">Export package</button></div>
+      <label class="check" for="overwrite"><input type="checkbox" id="overwrite"> <span>Replace the existing definition (the previous version is archived)</span></label>
+    </section>
+    <section id="setup" class="card stack-s" hidden><h2>Prepare a run</h2><p class="muted">No agent required. Choose the exact account tabs, preview, then run the workflow. Unexpected cases pause for help.</p><div id="parameters" class="stack-s"></div><div id="bindings" class="stack-s"></div><button class="btn primary" id="preview" type="button">Preview run</button></section>
+    <section id="run-section" class="card stack-s" hidden><div class="row"><h2>Run progress</h2><span class="sp"></span><span id="run-state" class="pill"></span></div><progress id="progress" max="1" value="0"></progress><p id="run-error" role="status"></p><pre id="run-context" class="raw"></pre><ol id="steps"></ol>
+      <label class="check" for="authorize"><input id="authorize" type="checkbox"> <span>I reviewed these tabs, parameters and actions and authorize this run.</span></label>
+      <div id="recoveries" class="btn-row" aria-label="Reviewed UI recoveries"></div>
+      <div class="btn-row"><button id="start" class="btn primary" type="button">Run workflow</button><button id="pause-run" class="btn" type="button">Pause</button><button id="cancel-run" class="btn danger-quiet" type="button">Cancel run</button></div><p class="t-small muted">Runs directly in BrowserCTRL without an agent. Pause and cancel take effect after any action already under way. Uncertain changes need a person to check before the run can resume.</p>
+    </section>
+    <section class="card stack-s"><h2>Recent runs</h2><div id="runs" class="stack-s"></div></section>
+  </main>
+  <script src="ui/ui.js"></script>
+  <script src="ui/teach.js"></script>
+  <script src="sidepanel.js"></script>
+</body></html>

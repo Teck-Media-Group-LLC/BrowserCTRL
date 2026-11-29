@@ -1,0 +1,238 @@
+{
+  "format": "browserctrl-site-plugin",
+  "schemaVersion": 1,
+  "id": "intercom-shape",
+  "version": "1.0.0",
+  "title": "Intercom unlabeled composer",
+  "siteScope": ["https://app.intercom.com"],
+  "ranking": "v1",
+  "elements": {
+    "composer_shell": {
+      "description": "Composer shell",
+      "container": null,
+      "anchor": true,
+      "frame": { "kind": "top" },
+      "signals": [
+        { "kind": "attribute", "name": "data-testid", "value": "composer-shell", "required": true }
+      ],
+      "cssFallback": "[data-testid=\"composer-shell\"]"
+    },
+    "composer_area": {
+      "description": "Composer area",
+      "container": "composer_shell",
+      "anchor": true,
+      "signals": [
+        { "kind": "attribute", "name": "data-testid", "value": "composer-editor-area", "required": true }
+      ],
+      "cssFallback": "[data-testid=\"composer-editor-area\"]"
+    },
+    "composer": {
+      "description": "Message composer",
+      "container": "composer_area",
+      "signals": [
+        { "kind": "structural", "role": "textbox", "editable": true, "required": true },
+        { "kind": "attribute", "name": "role", "value": "textbox" }
+      ]
+    },
+    "mode_trigger": {
+      "description": "Reply or note switch",
+      "container": "composer_shell",
+      "signals": [
+        { "kind": "attribute", "name": "data-testid", "value": "dropdown-menu-trigger", "required": true },
+        { "kind": "structural", "role": "button", "haspopup": "menu", "required": true },
+        { "kind": "attribute", "name": "aria-haspopup", "value": "menu" }
+      ]
+    },
+    "reply_item": {
+      "description": "Reply mode",
+      "container": "composer_shell",
+      "signals": [
+        { "kind": "role_name", "role": "menuitem", "name": "Reply", "required": true },
+        { "kind": "attribute", "name": "data-testid", "value": "mode-reply" }
+      ],
+      "cssFallback": "[data-testid=\"mode-reply\"]"
+    },
+    "note_item": {
+      "description": "Note mode",
+      "container": "composer_shell",
+      "signals": [
+        { "kind": "role_name", "role": "menuitem", "name": "Note", "required": true },
+        { "kind": "attribute", "name": "data-testid", "value": "mode-note" }
+      ],
+      "cssFallback": "[data-testid=\"mode-note\"]"
+    },
+    "send": {
+      "description": "Send",
+      "container": "composer_shell",
+      "signals": [
+        { "kind": "role_name", "role": "button", "name": "Send", "required": true },
+        { "kind": "text", "value": "Send" },
+        { "kind": "attribute", "name": "data-testid", "value": "send-button" }
+      ],
+      "cssFallback": "[data-testid=\"send-button\"]"
+    },
+    "thread_log": {
+      "description": "Thread",
+      "container": "composer_shell",
+      "signals": [
+        { "kind": "role_name", "role": "log", "name": "Thread" },
+        { "kind": "attribute", "name": "data-testid", "value": "thread-log" }
+      ],
+      "cssFallback": "[data-testid=\"thread-log\"]"
+    }
+  },
+  "verbs": {
+    "reply": {
+      "description": "Send a customer reply from the unlabeled composer.",
+      "params": {
+        "text": {
+          "type": "string",
+          "description": "Reply body",
+          "required": true,
+          "sensitive": true,
+          "allowSecret": false,
+          "minLength": 1,
+          "maxLength": 20000
+        }
+      },
+      "sensitive": true,
+      "identityElements": [],
+      "guards": [
+        { "tool": "read_field_value", "element": "composer", "path": "value", "op": "equals", "value": "" }
+      ],
+      "steps": [
+        {
+          "key": "open_mode",
+          "tool": "click_element",
+          "element": "mode_trigger",
+          "args": {},
+          "sensitive": false,
+          "after": [
+            { "tool": "resolve_target", "element": "reply_item", "path": "unique", "op": "equals", "value": true }
+          ]
+        },
+        {
+          "key": "select_reply",
+          "tool": "click_element",
+          "element": "reply_item",
+          "args": {},
+          "sensitive": false,
+          "after": [
+            { "tool": "read_field_value", "element": "mode_trigger", "path": "value", "op": "equals", "value": "Reply" }
+          ]
+        },
+        {
+          "key": "type_reply",
+          "tool": "type_text",
+          "element": "composer",
+          "args": { "text": { "param": "text" }, "mode": "replace" },
+          "sensitive": false,
+          "after": [
+            { "tool": "read_field_value", "element": "composer", "path": "value", "op": "equals", "value": { "param": "text" } }
+          ]
+        },
+        {
+          "key": "send_reply",
+          "tool": "click_element",
+          "element": "send",
+          "args": {},
+          "sensitive": true,
+          "before": [
+            { "tool": "read_field_value", "element": "mode_trigger", "path": "value", "op": "equals", "value": "Reply" },
+            { "tool": "read_field_value", "element": "composer", "path": "value", "op": "equals", "value": { "param": "text" } }
+          ],
+          "after": [
+            { "tool": "get_page_text", "element": "thread_log", "path": "text", "op": "newIncludes", "value": { "param": "text" } },
+            { "tool": "read_field_value", "element": "composer", "path": "value", "op": "equals", "value": "" }
+          ]
+        },
+        {
+          "key": "verify_reply",
+          "checks": [
+            { "tool": "read_field_value", "element": "mode_trigger", "path": "value", "op": "equals", "value": "Reply" }
+          ]
+        }
+      ],
+      "postconditions": [
+        { "tool": "get_page_text", "element": "thread_log", "path": "text", "op": "newIncludes", "value": { "param": "text" } },
+        { "tool": "read_field_value", "element": "composer", "path": "value", "op": "equals", "value": "" }
+      ]
+    },
+    "add_note": {
+      "description": "Add an internal note from the unlabeled composer.",
+      "params": {
+        "text": {
+          "type": "string",
+          "description": "Internal note body",
+          "required": true,
+          "sensitive": true,
+          "allowSecret": false,
+          "minLength": 1,
+          "maxLength": 20000
+        }
+      },
+      "sensitive": true,
+      "identityElements": [],
+      "guards": [
+        { "tool": "read_field_value", "element": "composer", "path": "value", "op": "equals", "value": "" }
+      ],
+      "steps": [
+        {
+          "key": "open_mode",
+          "tool": "click_element",
+          "element": "mode_trigger",
+          "args": {},
+          "sensitive": false,
+          "after": [
+            { "tool": "resolve_target", "element": "note_item", "path": "unique", "op": "equals", "value": true }
+          ]
+        },
+        {
+          "key": "select_note",
+          "tool": "click_element",
+          "element": "note_item",
+          "args": {},
+          "sensitive": false,
+          "after": [
+            { "tool": "read_field_value", "element": "mode_trigger", "path": "value", "op": "equals", "value": "Note" }
+          ]
+        },
+        {
+          "key": "type_note",
+          "tool": "type_text",
+          "element": "composer",
+          "args": { "text": { "param": "text" }, "mode": "replace" },
+          "sensitive": false,
+          "after": [
+            { "tool": "read_field_value", "element": "composer", "path": "value", "op": "equals", "value": { "param": "text" } }
+          ]
+        },
+        {
+          "key": "send_note",
+          "tool": "click_element",
+          "element": "send",
+          "args": {},
+          "sensitive": true,
+          "before": [
+            { "tool": "read_field_value", "element": "mode_trigger", "path": "value", "op": "equals", "value": "Note" },
+            { "tool": "read_field_value", "element": "composer", "path": "value", "op": "equals", "value": { "param": "text" } }
+          ],
+          "after": [
+            { "tool": "get_page_text", "element": "thread_log", "path": "text", "op": "newIncludes", "value": { "param": "text" } },
+            { "tool": "read_field_value", "element": "composer", "path": "value", "op": "equals", "value": "" }
+          ]
+        },
+        {
+          "key": "verify_note",
+          "checks": [
+            { "tool": "read_field_value", "element": "mode_trigger", "path": "value", "op": "equals", "value": "Note" }
+          ]
+        }
+      ],
+      "postconditions": [
+        { "tool": "get_page_text", "element": "thread_log", "path": "text", "op": "newIncludes", "value": { "param": "text" } },
+        { "tool": "read_field_value", "element": "composer", "path": "value", "op": "equals", "value": "" }
+      ]
+    }
+  }
+}

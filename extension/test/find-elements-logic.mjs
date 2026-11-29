@@ -1,0 +1,34 @@
+// Offline source-extraction test. No browser, debugger, or broker.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const source = fs.readFileSync(new URL('../background.js', import.meta.url), 'utf8');
+const start = source.indexOf('  function dedupeFindElementsById(');
+const end = source.indexOf('  async function findElementsWithAccessibility(', start);
+assert(start >= 0 && end > start);
+const dedupeFindElementsById = eval('(' + source.slice(start, end).trim() + ')');
+const pageStart = source.indexOf('  function pageFindElements(');
+const pageEnd = source.indexOf('  function dedupeFindElementsById(', pageStart);
+assert(source.slice(pageStart, pageEnd).includes('seenElementId'));
+assert(source.includes('const unique = dedupeFindElementsById(elements)'));
+
+const send = { id: 'send', label: 'Send', matchScore: 40, activeOverlay: false };
+const better = { id: 'send', label: 'Send', matchScore: 80, activeOverlay: false };
+const overlay = { id: 'send', label: 'Send', matchScore: 10, activeOverlay: true };
+const cancel = { id: 'cancel', label: 'Cancel', matchScore: 50, activeOverlay: false };
+const plain = { label: 'no id', matchScore: 1 };
+const merged = dedupeFindElementsById([send, cancel, better, plain, overlay]);
+assert.equal(merged.length, 3);
+assert.equal(merged[0], overlay);
+assert.equal(merged[1], cancel);
+assert.equal(merged[2], plain);
+assert.equal(dedupeFindElementsById([better, send]).length, 1);
+assert.equal(dedupeFindElementsById([better, send])[0], better);
+const tied = { id: 'send', matchScore: 80 };
+const tiedLater = { id: 'send', matchScore: 80, label: 'later' };
+assert.equal(dedupeFindElementsById([tied, tiedLater])[0], tied);
+const nestedLow = { element: { id: 'send', activeOverlay: false }, score: 10 };
+const nestedHigh = { element: { id: 'send', activeOverlay: false }, score: 90 };
+assert.equal(dedupeFindElementsById([nestedLow, nestedHigh])[0], nestedHigh);
+const ranked = [better, send, cancel].sort((a, b) => Number(!!b.activeOverlay) - Number(!!a.activeOverlay) || b.matchScore - a.matchScore);
+assert.deepEqual(dedupeFindElementsById(ranked).map(entry => entry.id), ['send', 'cancel']);
+console.log('ok find_elements dedupe');

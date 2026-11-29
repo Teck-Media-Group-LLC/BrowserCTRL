@@ -1,0 +1,50 @@
+/* BrowserCTRL shared design tokens. Linked by popup.html, sidepanel.html and
+   options.html. Colour pairs were checked for WCAG AA (text 4.5:1, UI 3:1).
+   No remote fonts, images or scripts: system fonts and inline SVG only. */
+:root {
+  color-scheme: light dark;
+  --bg: #f5f7f6; --surface: #ffffff; --sunk: #eef2f1;
+  --line: #d6dedb; --line-strong: #7a8b86;
+  --ink: #1a2321; --body: #3b4745; --muted: #56635f;
+  --accent: #1d6a62; --accent-hover: #175650; --accent-wash: #e3f1ee; --on-accent: #ffffff;
+  --ok: #1a6b45; --ok-wash: #e3f4ea;
+  --warn: #7a4a00; --warn-wash: #fcf0d9; --warn-line: #d9a24a;
+  --danger: #a8231b; --danger-wash: #fcebe9; --danger-line: #e0a09b; --on-danger: #ffffff;
+  --info: #255a9c; --info-wash: #e6eefa;
+  --shadow: 0 1px 2px rgba(20,35,32,.08), 0 4px 14px rgba(20,35,32,.06);
+  --r-s: 6px; --r-m: 10px; --r-l: 14px;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121817; --surface: #1b2321; --sunk: #232d2b;
+    --line: #34413e; --line-strong: #6f817c;
+    --ink: #eef3f1; --body: #cbd5d2; --muted: #9eaca8;
+    --accent: #74c7bc; --accent-hover: #93d8cf; --accent-wash: #1f3a36; --on-accent: #0b1f1c;
+    --ok: #74d19f; --ok-wash: #1d3a2a;
+    --warn: #f2bd62; --warn-wash: #3d2f14; --warn-line: #8a6a2c;
+    --danger: #ff9f96; --danger-wash: #4a2522; --danger-line: #8a4a45; --on-danger: #2a0b08;
+    --info: #8dbbf2; --info-wash: #1f324d;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--body); font: 400 14px/1.5 var(--font); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { color: var(--ink); margin: 0; line-height: 1.25; }
+h1 { font-size: 20px; font-weight: 650; }
+h2 { font-size: 16px; font-weight: 650; }
+h3 { font-size: 14px; font-weight: 650; }
+p { margin: 0; }
+a { color: var(--accent); }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.t-small { font-size: 12.5px; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--mono); font-size: 12px; }
+.ink { color: var(--ink); }
+.eyebrow { font-size: 12px; font-weight: 650; letter-spacing: .04em; color: var(--muted); text-transform: uppercase; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

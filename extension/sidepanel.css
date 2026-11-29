@@ -1,0 +1,40 @@
+/* Side panel specifics. Shared tokens and components live in ui/. */
+body { min-width: 0; }
+main.content { max-width: 800px; margin: 0 auto; width: 100%; padding-bottom: var(--sp-5); }
+.section-title { margin: 4px 2px 8px; }
+h1:focus, h2:focus { outline: none; }
+h1:focus-visible, h2:focus-visible { outline: 3px solid var(--accent); }
+#connection { white-space: nowrap; }
+.nav button { font-family: var(--font); }
+#notice { color: var(--danger); font-weight: 600; overflow-wrap: anywhere; }
+#notice:empty { display: none; }
+#run-error { color: var(--danger); overflow-wrap: anywhere; }
+#run-error:empty { display: none; }
+progress { width: 100%; height: 8px; accent-color: var(--accent); }
+#steps { padding-left: 22px; margin: 0; }
+#steps li { padding: 6px 0; font-size: 13px; }
+#steps li.done { color: var(--ok); }
+#library .btn, #runs .btn { justify-content: flex-start; text-align: left; width: 100%; flex-direction: column; align-items: flex-start; gap: 2px; }
+#library .btn small { font-weight: 400; color: var(--muted); }
+/* Plugin review: hooks kept as stable class names for tests and styling. */
+.plugin-consent { font-weight: 600; color: var(--ink); }
+.plugin-weaken { border-color: var(--danger-line); }
+.plugin-evidence-weak { color: var(--ink); }
+#plugin-review .review-footer { margin: 0 calc(-1 * var(--sp-4)); }
+.countdown { text-align: center; }
+.review-lines p + p { margin-top: 6px; }
+.pill.sends { background: var(--danger-wash); color: var(--danger); border-color: transparent; }
+#session-list .tab-row { display: flex; gap: var(--sp-2); align-items: center; padding: 8px 12px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+#session-list .tab-row:first-child { border-top: 0; }
+.tab-box { border: 1px solid var(--line); border-radius: var(--r-s); margin-top: 6px; }
+.pad-row { padding: 12px 16px; }
+.section-title + * { margin-top: 0; }
+.card b, .steps b, .callout b { color: var(--ink); }
+.session-state { flex: none; }
+/* Teach by recording (matches the popup's rows) */
+.rec-line { display: flex; justify-content: space-between; gap: var(--sp-2); font-size: 13px; }
+.rec-line span:last-child { color: var(--ink); text-align: right; overflow-wrap: anywhere; }
+#teach-status.recording { color: var(--danger); font-weight: 650; }
+#teach-card h2 { font-size: 14px; }
+#home-teach { padding: 10px 12px; }
+#home-teach-text { overflow-wrap: anywhere; }

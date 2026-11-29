@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BrowserCTRL settings</title>
+  <link rel="stylesheet" href="ui/tokens.css">
+  <link rel="stylesheet" href="ui/components.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div id="bc-status" class="bc-status page-status" role="status" aria-live="polite"></div>
+  <div class="page">
+    <header class="page-head">
+      <img class="logo" src="icons/icon128.png" alt="">
+      <div>
+        <h1>Settings</h1>
+        <p class="muted">Defaults are safe. Most people only need to review <a href="#site-access">Website access</a>.</p>
+      </div>
+    </header>
+    <div class="opt">
+      <aside><nav class="stack-s" aria-label="Settings sections">
+        <a class="btn ghost rail-link" href="#connection"><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg>Connection</a>
+        <a class="btn ghost rail-link" href="#site-access"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg>Website access</a>
+        <a class="btn ghost rail-link" href="#perms"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg>Extra permissions</a>
+        <a class="btn ghost rail-link" href="#safety"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>Safety</a>
+        <a class="btn ghost rail-link" href="#storage"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>Storage</a>
+        <a class="btn ghost rail-link" href="#advanced"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg>Advanced</a>
+      </nav></aside>
+      <main class="stack sections">
+
+        <section class="card stack" id="connection" aria-labelledby="h-conn">
+          <h2 id="h-conn">Connection</h2>
+          <p class="muted">Connects this browser to your agent app, such as Claude Code.</p>
+          <div>
+            <label class="fld" for="pairing-token">Pairing code</label>
+            <input type="text" id="pairing-token" autocomplete="off" spellcheck="false" placeholder="Paste it here" aria-describedby="pairing-hint">
+            <p class="hint" id="pairing-hint">Proves that only your agent app can drive this browser. Copy the <span class="mono">extensionToken</span> value from <span class="mono">~/.browserctrl/broker.json</span> and paste it here once. Without it, agents cannot connect.</p>
+          </div>
+          <details><summary>Change the address (advanced)</summary><div class="body">
+            <label class="fld" for="endpoint">Agent app address</label>
+            <input type="text" id="endpoint" placeholder="ws://127.0.0.1:8081" spellcheck="false" aria-describedby="endpoint-error">
+            <p class="field-error" id="endpoint-error" role="alert"></p>
+            <div class="callout warn"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><div>Keep this on <b>this computer</b> (127.0.0.1 or localhost). Any other address would send everything agents see over the network.</div></div>
+          </div></details>
+        </section>
+
+        <section class="card stack" id="site-access" aria-labelledby="h-web">
+          <h2 id="h-web">Website access</h2>
+          <p class="muted">Which websites agents are allowed to look at and act on. This is the only list that decides it, and only this page can change it.</p>
+          <p id="site-access-summary" class="summary">Agents can use every website.</p>
+          <div class="choices" role="radiogroup" aria-label="Website access mode">
+            <label class="choice"><input type="radio" name="site-access-mode" id="site-access-allowlist" value="allowlist"><span><span class="l">Only these websites <span class="pill ok rec-pill"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Recommended</span></span><span class="d">Agents can only work on websites you list below. Everything else is off limits. An empty list blocks every website.</span></span></label>
+            <label class="choice risky"><input type="radio" name="site-access-mode" id="site-access-all" value="all" checked><span><span class="l"><svg class="i sm" aria-hidden="true"><use href="#i-alert"/></svg> Allow all websites</span><span class="d">Agents can work on any website you are signed in to, including email, banking and work accounts, except the ones under Never allow. Use only if you trust every agent and every page it visits.</span></span></label>
+          </div>
+          <div class="stack-s">
+            <h3 id="h-allowed">Allowed websites</h3>
+            <div class="row wrap chips" id="origins-chips" role="list" aria-labelledby="h-allowed"></div>
+            <div class="row"><input type="text" id="origins-add" class="grow" aria-label="Add an allowed website" placeholder="Add a website, for example github.com" autocomplete="off" spellcheck="false" aria-describedby="origins-error"><button class="btn" type="button" id="origins-add-btn"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add</button></div>
+            <p class="field-error" id="origins-error" role="alert"></p>
+            <p class="hint">Type a website name. Use <span class="mono">*.</span> to include all its sub-sites, for example <span class="mono">*.linear.app</span>. A local address needs its port, for example <span class="mono">localhost:3000</span>. A pasted page address is saved as just its website.</p>
+            <textarea id="origins" hidden aria-hidden="true" tabindex="-1" spellcheck="false"></textarea>
+          </div>
+          <div class="stack-s">
+            <h3 id="h-blocked">Never allow <span class="muted regular">(always wins)</span></h3>
+            <div class="row wrap chips" id="blocked-chips" role="list" aria-labelledby="h-blocked"></div>
+            <div class="row"><input type="text" id="blocked-add" class="grow" aria-label="Add a website to block" placeholder="Add a website to block" autocomplete="off" spellcheck="false" aria-describedby="blocked-error"><button class="btn" type="button" id="blocked-add-btn"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Block</button></div>
+            <p class="field-error" id="blocked-error" role="alert"></p>
+            <p class="hint">Blocked websites stay off limits even when "Allow all websites" is chosen, and even if they also appear in the allowed list.</p>
+            <textarea id="blocked-origins" hidden aria-hidden="true" tabindex="-1" spellcheck="false"></textarea>
+          </div>
+          <p id="site-access-rejected" class="field-error"></p>
+          <div class="callout danger" id="site-access-empty" hidden><svg class="i" aria-hidden="true"><use href="#i-stop"/></svg><div><b>Only these websites is selected and the list is empty.</b> Saving will block agents from every website.</div></div>
+          <div class="callout info"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><div>Agents are stopped before they open a website that isn't allowed, so a page can't redirect them somewhere else.</div></div>
+        </section>
+
+        <section class="card stack" id="perms" aria-labelledby="h-perm">
+          <h2 id="h-perm">Extra permissions</h2>
+          <p class="muted">Off by default. Only you can turn these on. Agents can't.</p>
+          <div class="stack-s">
+            <label class="switch" for="allow-scripts"><input type="checkbox" id="allow-scripts"><span><span class="l"><svg class="i sm" aria-hidden="true"><use href="#i-code"/></svg> Let agents run their own code on pages</span><span class="d">Advanced. Code can read everything a page shows, including signed-in account details, and can change the page without the safety questions under Safety. Website access and pause still apply, and recording tabs stay protected. You will be asked to confirm when you save.</span></span></label>
+            <div class="indent stack-s">
+              <label class="fld" for="script-origins">Only on these websites</label>
+              <textarea id="script-origins" rows="3" placeholder="localhost:3000&#10;*.mycompany.com" spellcheck="false" aria-describedby="script-hint" disabled></textarea>
+              <p class="hint" id="script-hint">One website per line. Turn the switch on to edit. We recommend naming websites.</p>
+              <div class="callout warn" id="script-empty" hidden><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><div><b>No websites chosen:</b> this applies to every website that Website access allows.</div></div>
+            </div>
+          </div>
+          <hr>
+          <div class="stack-s">
+            <label class="switch" for="allow-uploads"><input type="checkbox" id="allow-uploads"><span><span class="l"><svg class="i sm" aria-hidden="true"><use href="#i-upload"/></svg> Let agents upload files from your computer</span><span class="d">Agents can attach any file inside the folders below to upload buttons on websites that Website access allows. Uploads stay off until at least one folder is set.</span></span></label>
+            <div class="indent stack-s">
+              <label class="fld" for="upload-folders">Folders agents may upload from</label>
+              <textarea id="upload-folders" rows="3" placeholder="/home/you/agent-uploads" spellcheck="false" aria-describedby="upload-hint upload-error"></textarea>
+              <p class="hint" id="upload-hint">One full folder path per line, using the real path, not a shortcut. Pick a dedicated folder, not your whole home folder.</p>
+              <p class="field-error" id="upload-error" role="alert"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card stack" id="safety" aria-labelledby="h-safe">
+          <h2 id="h-safe">Safety</h2>
+          <p class="muted">Some buttons can't be undone, like Delete, Pay or Send money. When an agent goes for one, BrowserCTRL can stop and ask you first. The blocked button is highlighted on the page (<span class="mono">approval needed</span>) so you can see exactly what the agent asked to do.</p>
+          <div class="choices" role="radiogroup" aria-label="When to ask before risky buttons">
+            <label class="choice"><input type="radio" name="gate-mode" id="gate-ask" value="ask" checked><span><span class="l">Ask me every time <span class="pill ok rec-pill"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Recommended</span></span><span class="d">Stops on every risky button until you approve that exact button.</span></span></label>
+            <label class="choice"><input type="radio" name="gate-mode" id="gate-ask-once" value="ask-once"><span><span class="l">Ask once per site and kind of action</span><span class="d">After you approve "Delete" on app.hubspot.com, other deletes there go through until you close your browser. Approvals never carry over to the next time you open it.</span></span></label>
+            <label class="choice risky"><input type="radio" name="gate-mode" id="gate-bypass" value="bypass"><span><span class="l"><svg class="i sm" aria-hidden="true"><use href="#i-alert"/></svg> Never ask. Agents can do risky things freely</span><span class="d">Agents click Delete, Transfer, Pay and Place order without asking you. A malicious web page can steer an agent into destroying or sending out data in any account you are signed in to. If you choose this, Website access is your only remaining guardrail: at the very least, use Only these websites.</span></span></label>
+          </div>
+          <div class="callout danger" id="bypass-warning" hidden>
+            <svg class="i" aria-hidden="true"><use href="#i-stop"/></svg>
+            <div><b>You are turning off the safety check that stops agents from taking irreversible actions.</b>
+              <p>Real consequences include deleted records, sent payments and closed accounts, triggered by malicious page content, not by you. It is your browser and your call. Make it deliberately.</p>
+              <label class="fld bypass-label" for="bypass-ack">Type <span class="mono">I UNDERSTAND THE RISK</span> to enable it</label>
+              <input type="text" id="bypass-ack" placeholder="I UNDERSTAND THE RISK" spellcheck="false" autocomplete="off">
+            </div>
+          </div>
+          <div class="callout info"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><div>Closing your tabs and deleting recordings always ask, whatever you choose here.</div></div>
+        </section>
+
+        <section class="card stack" id="storage" aria-labelledby="h-store">
+          <h2 id="h-store">Where things are saved</h2>
+          <p class="muted">Folders on the computer running your agent app. Use full paths to dedicated folders. Changes apply after you restart your agent app, and existing files are not moved. Completed recordings are also kept in this browser.</p>
+          <div><label class="fld" for="storage-recordings">Recordings</label><input type="text" id="storage-recordings" autocomplete="off" spellcheck="false"></div>
+          <div><label class="fld" for="storage-flows">Saved workflows</label><input type="text" id="storage-flows" autocomplete="off" spellcheck="false"></div>
+          <div><label class="fld" for="storage-automations">Automations (definitions and run history)</label><input type="text" id="storage-automations" autocomplete="off" spellcheck="false"></div>
+          <div><label class="fld" for="storage-plugins">Site plugins</label><input type="text" id="storage-plugins" autocomplete="off" spellcheck="false"></div>
+          <p id="storage-state" class="hint" role="status"></p>
+          <div class="btn-row"><button class="btn" id="save-storage" type="button">Save folders</button><button class="btn ghost" id="refresh-storage" type="button">Refresh</button></div>
+          <details><summary>Recordings</summary><div class="body">
+            <p class="muted">Export an archive, or move it to recoverable trash. Copies kept in this browser are separate.</p>
+            <div id="recording-archives" class="stack-s"></div>
+            <h3>Completed recordings in this browser</h3>
+            <div id="local-recordings" class="stack-s"></div>
+          </div></details>
+          <details><summary>Saved workflows and automations</summary><div class="body">
+            <p class="muted">Standalone workflows live on this computer and work without CentralCtrl. Older versions are kept so you can restore them.</p>
+            <div class="row"><span id="flow-edition" class="muted grow">Checking your agent app...</span><button class="btn sm" id="refresh-flows" type="button">Refresh</button></div>
+            <div id="flow-list" class="stack-s"></div>
+          </div></details>
+        </section>
+
+        <section class="card stack" id="advanced" aria-labelledby="h-adv">
+          <h2 id="h-adv">Advanced</h2>
+          <label class="switch" for="paused"><input type="checkbox" id="paused"><span><span class="l">Pause all agents</span><span class="d">Agents can look but can't click, type, press keys, navigate or scroll. Same as the Pause button in the toolbar popup.</span></span></label>
+          <label class="switch" for="show-indicator"><input type="checkbox" id="show-indicator" checked><span><span class="l">Show what the agent is doing on the page</span><span class="d">A small cursor and label appear where the agent acts.</span></span></label>
+          <label class="switch" for="animate-indicator"><input type="checkbox" id="animate-indicator"><span><span class="l">Slow, easy-to-follow cursor</span><span class="d">Good for demos. Off means instant.</span></span></label>
+          <div class="stack-s">
+            <button class="btn" id="enable-tab-groups" type="button"><svg class="i" aria-hidden="true"><use href="#i-tab"/></svg>Group agent tabs together</button>
+            <p class="hint" id="tab-groups-status">Badges and labels are active; grouping tabs needs an optional browser permission.</p>
+          </div>
+          <details><summary>Words that count as risky</summary><div class="body">
+            <label class="fld" for="patterns">Risky button patterns</label>
+            <textarea id="patterns" rows="8" spellcheck="false" aria-describedby="patterns-hint"></textarea>
+            <p class="hint" id="patterns-hint">If a button's label matches one of these, the Safety setting applies. One pattern per line, written as a regular expression.</p>
+            <p class="field-error" id="patterns-error" role="alert"></p>
+            <div><button class="btn sm" id="patterns-defaults" type="button">Restore the default words</button></div>
+          </div></details>
+          <details><summary>Usage estimates (for developers)</summary><div class="body">
+            <p class="muted">Local counts of the traffic agents send through BrowserCTRL. Token counts are estimated from payload size; BrowserCTRL cannot see or verify your model provider's bill.</p>
+            <label class="switch" for="dev-telemetry-enabled"><input type="checkbox" id="dev-telemetry-enabled"><span><span class="l">Estimate how much agents send through BrowserCTRL</span><span class="d">Counts calls, bytes and an approximate token total. Stays on this browser.</span></span></label>
+            <div class="grid2">
+              <div><label class="fld" for="dev-input-rate">Input price, USD per 1M tokens</label><input type="number" id="dev-input-rate" min="0" step="0.01" value="0"></div>
+              <div><label class="fld" for="dev-output-rate">Output price, USD per 1M tokens</label><input type="number" id="dev-output-rate" min="0" step="0.01" value="0"></div>
+            </div>
+            <div class="callout"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><div><b id="dev-usage">Estimates are off</b><br>Set prices only if you want a local cost estimate. It is not a billing record.</div></div>
+            <div><button class="btn sm" id="reset-dev-usage" type="button">Reset the counts</button></div>
+          </div></details>
+          <details><summary>Reset</summary><div class="body"><button class="btn danger-quiet" id="reset" type="button">Reset all settings to defaults</button><p class="hint">Fills the form with the defaults. Nothing is saved until you press Save changes.</p></div></details>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div id="unsaved-bar" class="footbar savebar" hidden>
+    <div class="row">
+      <span class="pill warn"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg>Unsaved changes</span>
+      <span class="sp"></span>
+      <button class="btn" id="discard" type="button">Discard</button>
+      <button class="btn primary" id="save" type="button">Save changes</button>
+    </div>
+  </div>
+  <script src="ui/ui.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

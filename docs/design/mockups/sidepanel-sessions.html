@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Side panel: Agents - BrowserCTRL mockup</title>
+<style>:root{color-scheme:light dark;
+--bg:#f5f7f6;--surface:#fff;--sunk:#eef2f1;--line:#d6dedb;--line-strong:#b5c2be;
+--ink:#1a2321;--body:#3b4745;--muted:#56635f;
+--accent:#1d6a62;--accent-hover:#175650;--accent-wash:#e3f1ee;--on-accent:#fff;
+--ok:#1a6b45;--ok-wash:#e3f4ea;--warn:#7a4a00;--warn-wash:#fcf0d9;--warn-line:#d9a24a;
+--danger:#a8231b;--danger-wash:#fcebe9;--danger-line:#e0a09b;--on-danger:#fff;--info:#255a9c;--info-wash:#e6eefa;
+--shadow:0 1px 2px rgba(20,35,32,.08),0 4px 14px rgba(20,35,32,.06);
+--r-s:6px;--r-m:10px;--r-l:14px;--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;
+--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+--bg:#121817;--surface:#1b2321;--sunk:#232d2b;--line:#34413e;--line-strong:#4d5e5a;--ink:#eef3f1;--body:#cbd5d2;--muted:#9eaca8;
+--accent:#74c7bc;--accent-hover:#93d8cf;--accent-wash:#1f3a36;--on-accent:#0b1f1c;--ok:#74d19f;--ok-wash:#1d3a2a;--warn:#f2bd62;--warn-wash:#3d2f14;--warn-line:#8a6a2c;
+--danger:#ff9f96;--danger-wash:#4a2522;--danger-line:#8a4a45;--on-danger:#2a0b08;--info:#8dbbf2;--info-wash:#1f324d;--shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3)}}
+:root[data-theme=dark]{color-scheme:dark;
+--bg:#121817;--surface:#1b2321;--sunk:#232d2b;--line:#34413e;--line-strong:#4d5e5a;--ink:#eef3f1;--body:#cbd5d2;--muted:#9eaca8;
+--accent:#74c7bc;--accent-hover:#93d8cf;--accent-wash:#1f3a36;--on-accent:#0b1f1c;--ok:#74d19f;--ok-wash:#1d3a2a;--warn:#f2bd62;--warn-wash:#3d2f14;--warn-line:#8a6a2c;
+--danger:#ff9f96;--danger-wash:#4a2522;--danger-line:#8a4a45;--on-danger:#2a0b08;--info:#8dbbf2;--info-wash:#1f324d;--shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3)}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--body);font:400 14px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{color:var(--ink);margin:0;line-height:1.25}
+h1{font-size:20px;font-weight:650}h2{font-size:16px;font-weight:650}h3{font-size:14px;font-weight:650}
+p{margin:0}a{color:var(--accent)}
+.t-small{font-size:12.5px}.muted{color:var(--muted)}.mono{font-family:var(--mono);font-size:12px}
+.eyebrow{font-size:12px;font-weight:650;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg.i.sm{width:14px;height:14px}svg.i.lg{width:24px;height:24px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+/* demo chrome (not part of the product UI) */
+.stage{padding:20px 16px 60px}
+.demo-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:1180px;margin:0 auto 16px;font-size:13px;color:var(--muted)}
+.demo-bar a{color:var(--accent)}.demo-bar .sp{flex:1}
+.frames{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.frame-wrap>.cap{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 8px 4px}
+.frame{width:400px;max-width:100%;background:var(--bg);border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);position:relative}
+.frame.popup{width:360px}
+/* product components */
+.app-head{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-3) var(--sp-4);background:var(--surface);border-bottom:1px solid var(--line)}
+.logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#4d9a92);display:grid;place-items:center;color:var(--on-accent);flex:none}
+.app-head .ttl{font-weight:650;color:var(--ink);font-size:15px;line-height:1.1}.app-head .sub{font-size:12px;color:var(--muted)}
+.app-head .sp{flex:1}
+.nav{display:flex;background:var(--surface);border-bottom:1px solid var(--line);padding:0 var(--sp-2);position:sticky;top:0;z-index:2}
+.nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px 8px;text-decoration:none;color:var(--muted);font-size:12px;font-weight:600;border-bottom:3px solid transparent;position:relative;min-height:48px}
+.nav a[aria-current=page]{color:var(--accent);border-bottom-color:var(--accent)}
+.nav a:hover{color:var(--ink)}
+.nav .count{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:var(--warn-wash);color:var(--warn);border:1px solid var(--warn-line);font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.content{padding:var(--sp-4);display:grid;gap:var(--sp-3)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:var(--sp-4)}
+.card.flat{padding:0;overflow:hidden}
+.card.attn{border-color:var(--warn-line);box-shadow:inset 4px 0 0 var(--warn-line)}
+.card.alert{border-color:var(--danger-line);box-shadow:inset 4px 0 0 var(--danger)}
+.card h3+p,.card h2+p{margin-top:4px}
+.stack{display:grid;gap:var(--sp-3)}.stack-s{display:grid;gap:var(--sp-2)}.row{display:flex;gap:var(--sp-2);align-items:center}.row.wrap{flex-wrap:wrap}.row .sp{flex:1}.row.top{align-items:flex-start}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 7px;border-radius:999px;font-size:12px;font-weight:650;line-height:1.3;background:var(--sunk);color:var(--body);border:1px solid var(--line);white-space:nowrap}
+.pill svg.i{width:13px;height:13px;stroke-width:2.2}
+.pill.ok{background:var(--ok-wash);color:var(--ok);border-color:transparent}.pill.warn{background:var(--warn-wash);color:var(--warn);border-color:transparent}
+.pill.danger{background:var(--danger-wash);color:var(--danger);border-color:transparent}.pill.info{background:var(--info-wash);color:var(--info);border-color:transparent}.pill.accent{background:var(--accent-wash);color:var(--accent);border-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 14px;border-radius:var(--r-s);border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font:600 14px/1.2 var(--font);cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:var(--accent-wash)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn.caution{border-color:var(--warn-line);background:var(--warn-wash);color:var(--warn)}.btn.caution:hover{filter:brightness(.97)}
+.btn.danger{background:var(--danger);border-color:var(--danger);color:var(--on-danger)}.btn.danger:hover{filter:brightness(1.08);background:var(--danger)}
+.btn.danger-quiet{border-color:var(--danger-line);color:var(--danger);background:var(--surface)}.btn.danger-quiet:hover{background:var(--danger-wash);border-color:var(--danger)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--accent)}.btn.ghost:hover{background:var(--accent-wash)}
+.btn.sm{min-height:32px;padding:5px 10px;font-size:13px}.btn.block{width:100%}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn-row{display:flex;gap:var(--sp-2);flex-wrap:wrap}.btn-row .btn{flex:1}
+.callout{display:flex;gap:10px;padding:10px 12px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--sunk);font-size:13px;color:var(--body)}
+.callout svg.i{margin-top:2px}
+.callout.warn{background:var(--warn-wash);border-color:var(--warn-line);color:var(--ink)}.callout.warn svg.i{color:var(--warn)}
+.callout.danger{background:var(--danger-wash);border-color:var(--danger-line);color:var(--ink)}.callout.danger svg.i{color:var(--danger)}
+.callout.info{background:var(--info-wash);border-color:transparent;color:var(--ink)}.callout.info svg.i{color:var(--info)}
+.callout.ok{background:var(--ok-wash);border-color:transparent;color:var(--ink)}.callout.ok svg.i{color:var(--ok)}
+.callout b{color:var(--ink)}
+.list{list-style:none;margin:0;padding:0}
+.list>li{display:flex;gap:var(--sp-3);align-items:center;padding:11px var(--sp-4);border-top:1px solid var(--line)}
+.list>li:first-child{border-top:0}
+.list .grow{flex:1;min-width:0}.list .t{color:var(--ink);font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list .s{font-size:12.5px;color:var(--muted);display:block}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--accent-wash);color:var(--accent);flex:none}
+.avatar.warn{background:var(--warn-wash);color:var(--warn)}.avatar.dang{background:var(--danger-wash);color:var(--danger)}.avatar.mute{background:var(--sunk);color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}.dot.warn{background:var(--warn-line)}.dot.off{background:var(--muted)}
+/* toggle: real checkbox, 44px target via label */
+.switch{display:flex;gap:var(--sp-3);align-items:flex-start;cursor:pointer}
+.switch input{appearance:none;width:44px;height:26px;border-radius:13px;background:var(--sunk);border:1.5px solid var(--line-strong);position:relative;flex:none;margin:0;cursor:pointer}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:var(--muted);transition:transform .15s}
+.switch input:checked{background:var(--accent);border-color:var(--accent)}.switch input:checked::after{transform:translateX(18px);background:var(--on-accent)}
+.switch .l{color:var(--ink);font-weight:600;display:block}.switch .d{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:2px}
+.choice{display:flex;gap:var(--sp-3);padding:var(--sp-3) var(--sp-4);border:1.5px solid var(--line);border-radius:var(--r-m);background:var(--surface);cursor:pointer}
+.choice:has(input:checked){border-color:var(--accent);background:var(--accent-wash)}
+.choice.risky:has(input:checked){border-color:var(--danger);background:var(--danger-wash)}
+.choice input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.choice .l{color:var(--ink);font-weight:650;display:block}.choice .d{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.choices{display:grid;gap:var(--sp-2)}
+input[type=text],select,textarea{width:100%;min-height:40px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--r-s);background:var(--surface);color:var(--ink);font:400 14px/1.4 var(--font)}
+textarea{font-family:var(--mono);font-size:13px}
+label.fld{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}.hint{font-size:13px;color:var(--muted);margin-top:4px}
+details{border:1px solid var(--line);border-radius:var(--r-s);background:var(--surface)}
+details>summary{cursor:pointer;padding:10px 12px;color:var(--ink);font-weight:600;list-style:none;display:flex;align-items:center;gap:8px;min-height:40px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s;flex:none;margin:0 3px}
+details[open]>summary::before{transform:rotate(45deg)}
+details>.body{padding:0 12px 12px;display:grid;gap:8px;font-size:13px}
+dl.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:13px}dl.kv dt{color:var(--muted)}dl.kv dd{margin:0;color:var(--ink);word-break:break-all}
+.empty{text-align:center;padding:var(--sp-5) var(--sp-4);color:var(--muted)}.empty svg.i{width:32px;height:32px;color:var(--line-strong);margin-bottom:8px}.empty h3{margin-bottom:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 10px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:13px}
+.chip button{all:unset;cursor:pointer;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:var(--muted)}.chip button:hover{background:var(--danger-wash);color:var(--danger)}.chip button:focus-visible{outline:3px solid var(--accent)}
+.footbar{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:var(--sp-3) var(--sp-4);display:grid;gap:var(--sp-2);box-shadow:0 -6px 16px rgba(20,35,32,.06)}
+.timeline{list-style:none;margin:0;padding:0}.timeline li{display:flex;gap:10px;padding:8px var(--sp-4);border-top:1px solid var(--line);font-size:13px}.timeline li:first-child{border-top:0}.timeline time{color:var(--muted);flex:none;width:58px;font-size:12px;padding-top:1px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}.steps>li{counter-increment:s;display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.steps>li:first-child{border-top:0}
+.steps>li::before{content:counter(s);width:24px;height:24px;border-radius:50%;background:var(--sunk);color:var(--ink);font-weight:700;font-size:12px;display:grid;place-items:center;flex:none;margin-top:1px}
+.steps>li.risky{background:var(--danger-wash);margin:0 -12px;padding:10px 12px;border-radius:var(--r-s);border:1.5px solid var(--danger-line)}
+.steps>li.risky::before{background:var(--danger);color:var(--on-danger)}
+.steps b{color:var(--ink)}
+dialog{border:1px solid var(--line-strong);border-radius:var(--r-l);background:var(--surface);color:var(--body);padding:var(--sp-4);width:min(360px,calc(100vw - 32px));box-shadow:0 20px 50px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,18,16,.55)}
+.modal-static{position:relative;border:1px solid var(--line-strong);border-radius:var(--r-l);background:var(--surface);padding:var(--sp-4);box-shadow:var(--shadow)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.theme-btn{all:unset;cursor:pointer;display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:600}
+.theme-btn:focus-visible{outline:3px solid var(--accent)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:440px){.frame,.frame.popup{width:100%}}
+</style></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.2v.1"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M12 8v5M12 16v.1"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+<symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 4a2 2 0 014 0v2h4v4h-2a2 2 0 100 4h2v4h-4v-2a2 2 0 10-4 0v2H6v-4h2a2 2 0 100-4H6V6h4z"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13v1M15 13v1"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 19h14"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.1"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+<symbol id="i-tab" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></symbol>
+<symbol id="i-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
+<symbol id="i-flow" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.5 6H12a3 3 0 013 3v.5M8.5 18H12a3 3 0 003-3v-.5"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L3 11l7 3 3 7z"/><path d="M10 14l11-11"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3A4 4 0 0011 18.7l1-1"/></symbol>
+</defs></svg>
+
+<div class="stage">
+<div class="demo-bar"><a href="index.html">All mockups</a><span>"Sessions" become "Agents". Shows working, stopped-for-approval and disconnected agents; ending is confirmed in a dialog (open it with the red buttons).</span><span class="sp"></span>
+<button class="theme-btn" id="theme" type="button"><svg class="i sm" aria-hidden="true"><use href="#i-sun"/></svg><span>Switch theme</span></button></div>
+<div class="frames"><div class="frame-wrap"><p class="cap">Agents tab</p><div class="frame">
+ <header class="app-head"><span class="logo" aria-hidden="true"><svg class="i " aria-hidden="true"><use href="#i-shield"/></svg></span><div><div class="ttl">BrowserCTRL</div><div class="sub">Side panel</div></div><span class="sp"></span><span class="pill ok"><svg class="i " aria-hidden="true"><use href="#i-check"/></svg>Connected</span><a class="btn ghost sm" href="#" aria-label="Settings"><svg class="i " aria-hidden="true"><use href="#i-gear"/></svg></a></header>
+ <nav class="nav" aria-label="BrowserCTRL sections"><a href="#" ><svg class="i " aria-hidden="true"><use href="#i-home"/></svg>Home</a><a href="#" ><svg class="i " aria-hidden="true"><use href="#i-puzzle"/></svg>Reviews<span class="count" aria-label="1 waiting">1</span></a><a href="#" aria-current="page"><svg class="i " aria-hidden="true"><use href="#i-bot"/></svg>Agents</a><a href="#" ><svg class="i " aria-hidden="true"><use href="#i-flow"/></svg>Workflows</a></nav>
+ <div class="content">
+  <div class="callout info"><svg class="i " aria-hidden="true"><use href="#i-info"/></svg><div>An <b>agent</b> is an AI app you connected, like Claude Code. While it works, it <b>holds</b> the tabs it is using so two agents never fight over one page.</div></div>
+
+  <article class="card stack" aria-labelledby="a1">
+   <div class="row top"><span class="avatar"><svg class="i " aria-hidden="true"><use href="#i-bot"/></svg></span><div style="flex:1"><h3 id="a1">Claude Code</h3><p class="t-small muted">Terminal on this computer &middot; last active 8 seconds ago</p></div><span class="pill ok"><span class="dot"></span>Working</span></div>
+   <div><p class="eyebrow">Holding 2 tabs</p>
+    <ul class="list" style="border:1px solid var(--line);border-radius:var(--r-s);margin-top:6px">
+     <li style="padding:8px 12px"><div class="grow"><span class="t">Inbox - Intercom</span><span class="s">app.intercom.com</span></div><button class="btn sm" type="button">Take back</button></li>
+     <li style="padding:8px 12px"><div class="grow"><span class="t">Contacts - Intercom</span><span class="s">app.intercom.com</span></div><button class="btn sm" type="button">Take back</button></li>
+    </ul></div>
+   <div class="btn-row"><button class="btn" type="button">Take back both tabs</button><button class="btn danger-quiet" type="button" data-open="enddlg">Disconnect agent</button></div>
+  </article>
+
+  <article class="card alert stack" aria-labelledby="a2">
+   <div class="row top"><span class="avatar dang"><svg class="i " aria-hidden="true"><use href="#i-stop"/></svg></span><div style="flex:1"><h3 id="a2">Cursor</h3><p class="t-small muted">Stopped 1 minute ago</p></div><span class="pill danger"><svg class="i " aria-hidden="true"><use href="#i-stop"/></svg>Needs you</span></div>
+   <div class="callout danger"><svg class="i " aria-hidden="true"><use href="#i-alert"/></svg><div><b>Tried to click "Delete contact"</b> on app.hubspot.com. It was blocked because deleting can't be undone. The button is highlighted on that page.</div></div>
+   <div class="btn-row"><button class="btn" type="button"><svg class="i " aria-hidden="true"><use href="#i-eye"/></svg>Show the page</button><button class="btn" type="button">Take back tab</button></div>
+   <p class="t-small muted">To allow it, approve on the highlighted button on the page itself. Not here. That keeps it safe from fake requests.</p>
+  </article>
+
+  <article class="card stack" aria-labelledby="a3">
+   <div class="row top"><span class="avatar mute"><svg class="i " aria-hidden="true"><use href="#i-bot"/></svg></span><div style="flex:1"><h3 id="a3">Research helper</h3><p class="t-small muted">Disconnected, still holding 1 tab</p></div><span class="pill warn"><svg class="i " aria-hidden="true"><use href="#i-clock"/></svg>Can rejoin for 4:32</span></div>
+   <p class="t-small muted">It lost its connection. If it comes back in time it carries on where it left off; if not, the tab is released automatically.</p>
+   <div class="btn-row"><button class="btn" type="button">Take back tab now</button><button class="btn danger-quiet" type="button" data-open="enddlg">End for good</button></div>
+  </article>
+
+  <details><summary>Past 24 hours</summary><div class="body"><p class="muted">No agents have been disconnected from here.</p></div></details>
+ </div>
+ <dialog id="enddlg" aria-labelledby="ed-t"><div class="stack"><div class="row top"><svg class="i lg" aria-hidden="true"><use href="#i-alert"/></svg><h2 id="ed-t">Disconnect Claude Code?</h2></div>
+  <p>It will lose its 2 tabs right away and <b style="color:var(--ink)">cannot rejoin</b>. Anything it is doing mid-action may be left half finished.</p>
+  <p class="t-small muted">You can reconnect it later from the agent app; it will start fresh.</p>
+  <div class="btn-row"><button class="btn" type="button" data-close>Keep it connected</button><button class="btn danger" type="button" data-close>Disconnect</button></div></div></dialog>
+</div></div><div class="frame-wrap"><p class="cap">Agents tab: empty state and result toast</p><div class="frame">
+ <header class="app-head"><span class="logo" aria-hidden="true"><svg class="i " aria-hidden="true"><use href="#i-shield"/></svg></span><div><div class="ttl">BrowserCTRL</div><div class="sub">Side panel</div></div><span class="sp"></span><span class="pill ok"><svg class="i " aria-hidden="true"><use href="#i-check"/></svg>Connected</span><a class="btn ghost sm" href="#" aria-label="Settings"><svg class="i " aria-hidden="true"><use href="#i-gear"/></svg></a></header>
+ <nav class="nav" aria-label="BrowserCTRL sections"><a href="#" ><svg class="i " aria-hidden="true"><use href="#i-home"/></svg>Home</a><a href="#" ><svg class="i " aria-hidden="true"><use href="#i-puzzle"/></svg>Reviews<span class="count" aria-label="1 waiting">1</span></a><a href="#" aria-current="page"><svg class="i " aria-hidden="true"><use href="#i-bot"/></svg>Agents</a><a href="#" ><svg class="i " aria-hidden="true"><use href="#i-flow"/></svg>Workflows</a></nav>
+ <div class="content">
+  <div class="card empty"><svg class="i " aria-hidden="true"><use href="#i-bot"/></svg><h3>No agents connected</h3><p>When you start an agent app, it appears here. You'll see which tabs it is using and can take them back at any time.</p><div style="margin-top:12px"><a class="btn" href="#">How to connect an agent</a></div></div>
+  <div class="callout ok" role="status"><svg class="i " aria-hidden="true"><use href="#i-check"/></svg><div><b>Disconnected Claude Code.</b> Its tabs are free. It can't rejoin.</div></div>
+  <div class="modal-static stack" role="img" aria-label="Static example of the confirmation dialog"><p class="eyebrow">Confirmation dialog pattern (static copy)</p>
+   <div class="row top"><svg class="i lg" aria-hidden="true"><use href="#i-alert"/></svg><h2>Disconnect Claude Code?</h2></div>
+   <p>Names the thing, says what happens, says whether it can be undone. The safe choice is on the left and says what it does, never just "Cancel".</p>
+   <div class="btn-row"><span class="btn">Keep it connected</span><span class="btn danger">Disconnect</span></div></div>
+ </div></div></div></div>
+</div>
+<script>(function(){
+var root=document.documentElement,btn=document.getElementById('theme');
+function cur(){return root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function label(){if(btn)btn.querySelector('span').textContent=cur()==='dark'?'Switch to light':'Switch to dark'}
+if(btn){btn.addEventListener('click',function(){root.dataset.theme=cur()==='dark'?'light':'dark';label()});label()}
+document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){var d=document.getElementById(b.dataset.open);if(d&&d.showModal)d.showModal()})});
+document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){var d=b.closest('dialog');if(d)d.close()})});
+})();
+</script>
+</body></html>

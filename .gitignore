@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build products
+dist/
+safari-extension/build/
+mac-app/BrowserCTRL.app/
+mac-app/.build/
+*.xcuserstate
+xcuserdata/
+DerivedData/
+
+# Runtime / logs
+stdout.log
+*.log
+
+# Secrets & local config — the broker handshake (tokens) lives in ~/.browserctrl,
+# never in the repo; keep any stray env files out too.
+.env
+.env.*
+!.env.example
+
+# OS noise
+.DS_Store
+
+# Generated Safari Xcode project (regenerate with safari-extension/build.sh)
+safari-extension/xcode/

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BrowserCTRL</title>
+  <link rel="stylesheet" href="ui/tokens.css">
+  <link rel="stylesheet" href="ui/components.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="app-head">
+    <img class="logo" src="icons/icon48.png" alt="">
+    <div><div class="ttl">BrowserCTRL</div><div class="sub" id="version">Popup</div></div>
+    <span class="sp"></span>
+    <span class="pill" id="state">Checking</span>
+  </header>
+  <div id="bc-status" class="bc-status" role="status" aria-live="polite"></div>
+  <main class="content">
+    <section class="card stack-s">
+      <h1 id="headline" tabindex="-1">Checking...</h1>
+      <p id="subline" class="muted"></p>
+    </section>
+    <div id="offline-help" class="callout warn" hidden><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><div><b>Most common fix:</b> start your agent app (for example Claude Code), then press Try again. First time? Open the side panel to run setup.</div></div>
+    <a id="review-row" class="card attn row review-link" href="#" hidden><svg class="i lg" aria-hidden="true"><use href="#i-puzzle"/></svg><div class="grow"><b id="review-title" class="ink">1 site plugin is waiting for your review</b><div class="t-small muted" id="review-names"></div></div><span class="btn sm">Review</span></a>
+    <div class="card flat"><ul class="list">
+      <li id="tab-row"><svg class="i" aria-hidden="true"><use href="#i-tab"/></svg><div class="grow"><span class="t" id="tab-title">This tab</span><span class="s" id="tab-sub"></span></div></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><div class="grow"><span class="t">Website access</span><span class="s" id="site-access">Loading...</span></div></li>
+    </ul></div>
+    <button id="pause" class="btn caution block" type="button"><svg class="i" aria-hidden="true"><use href="#i-pause"/></svg><span id="pause-label">Pause all agents</span></button>
+    <button id="reconnect" class="btn primary block" type="button" hidden><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg>Try again</button>
+    <div class="btn-row">
+      <button id="open-workflows" class="btn" type="button"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg>Open side panel</button>
+      <button id="record" class="btn" type="button"><svg class="i" aria-hidden="true"><use href="#i-rec"/></svg><span id="record-label">Teach by recording</span></button>
+    </div>
+    <form id="rec-form" class="card stack-s" hidden>
+      <label class="fld" for="rec-name">Name this recording</label>
+      <input id="rec-name" type="text" autocomplete="off" placeholder="For example: Intercom to HubSpot sync">
+      <div class="btn-row"><button class="btn" type="button" id="rec-cancel">Cancel</button><button class="btn primary" type="submit">Start recording</button></div>
+    </form>
+    <section class="card stack-s" id="rec-card" aria-labelledby="rec-title">
+      <h2 id="rec-title">Teach by recording</h2>
+      <div class="rec-line"><span class="muted">Status</span><span id="rec-status">not recording</span></div>
+      <div class="rec-line" id="rec-count-row" hidden><span class="muted">Events captured</span><span id="rec-count">0</span></div>
+      <div class="rec-line" id="rec-scope-row" hidden><span class="muted">Included tabs</span><span id="rec-scope">0</span></div>
+      <div class="btn-row" id="rec-scope-actions" hidden>
+        <button class="btn sm" id="rec-include-active" type="button">Include this tab</button>
+        <button class="btn sm" id="rec-exclude-active" type="button">Leave this tab out</button>
+      </div>
+      <details id="rec-options"><summary>Recording options</summary><div class="body">
+        <label class="switch" for="rec-shots"><input type="checkbox" id="rec-shots"><span><span class="l">Save page snapshots</span><span class="d">Keeps a picture of the page at each step.</span></span></label>
+        <label class="switch" for="rec-keys"><input type="checkbox" id="rec-keys"><span><span class="l">Record keyboard shortcuts</span><span class="d">Includes keys like Enter and Tab, not what you type in fields.</span></span></label>
+      </div></details>
+    </section>
+    <details id="details"><summary>Connection details</summary><div class="body">
+      <dl class="kv">
+        <dt>Address</dt><dd class="mono" id="endpoint">-</dd>
+        <dt>Agent app</dt><dd class="mono" id="broker">-</dd>
+        <dt>Extension</dt><dd class="mono" id="ext-version">-</dd>
+        <dt>Last check</dt><dd id="ping">-</dd>
+        <dt>Actions so far</dt><dd id="commands">0</dd>
+      </dl>
+      <p class="t-small muted" id="telemetry" hidden></p>
+    </div></details>
+    <div class="row t-small"><a href="#" id="open-options">Settings and safety</a></div>
+  </main>
+  <script src="ui/ui.js"></script>
+  <script src="ui/teach.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

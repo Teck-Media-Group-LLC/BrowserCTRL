@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>WebMCP fixture</title></head>
+<body>
+  <h1>WebMCP fixture</h1>
+  <p>This page installs a fake document.modelContext. The Chrome origin trial may be absent. The fake includes the tool Chrome would derive from the form below.</p>
+  <form toolname="save_search" tooldescription="Save the current search">
+    <label>Name <input name="name" required toolparamdescription="Saved search name"></label>
+    <button type="submit">Save</button>
+  </form>
+  <button id="change" type="button">Change send_reply schema</button>
+  <script src="fake-model-context.js"></script>
+  <script>document.getElementById('change').addEventListener('click', () => window.__webmcpChangeReply());</script>
+</body>
+</html>

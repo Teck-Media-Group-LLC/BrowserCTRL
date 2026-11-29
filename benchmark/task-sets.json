@@ -1,0 +1,10 @@
+{
+  "stable-readonly": {
+    "description": "Small cross-site read-only set with stable task intent: structured media facts, documentation synthesis, and a simple ranked list.",
+    "task_ids": ["29", "103", "151"]
+  },
+  "accuracy-stress": {
+    "description": "Live-site tasks whose requested taxonomy is stale or whose state must be explicitly verified; use for evidence-grounding regressions, not speed claims.",
+    "task_ids": ["43"]
+  }
+}

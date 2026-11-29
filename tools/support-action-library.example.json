@@ -1,0 +1,270 @@
+{
+  "version": "1.0.0",
+  "name": "intercom-support-action-library",
+  "confidenceThreshold": 0.6,
+  "actions": [
+    {
+      "id": "billing.refund_request",
+      "title": "Billing: Refund request",
+      "summary": "Customer wants refund, double charge review, or charge dispute.",
+      "priority": "high",
+      "tags": [
+        "billing",
+        "refund",
+        "dispute"
+      ],
+      "matchers": {
+        "subjectRegex": [
+          "refund",
+          "chargeback",
+          "charged\\s+incorrectly",
+          "wrong\\s+charge",
+          "double\\s+charge"
+        ],
+        "bodyRegex": [
+          "refund",
+          "money\\s+back",
+          "charged\\s+wrong",
+          "charged\\s+twice",
+          "unexpected\\s+charge",
+          "billing",
+          "invoice"
+        ],
+        "keywords": [
+          "refund",
+          "charge",
+          "double",
+          "dispute",
+          "invoice",
+          "billing"
+        ],
+        "negativeSignals": [
+          "promotion",
+          "newsletter",
+          "unsubscribe"
+        ]
+      },
+      "response": {
+        "tone": "empathetic",
+        "shortReply": "Thanks for reaching out \u2014 I can help with this billing issue. Can you please share the order number and the email used for the purchase?",
+        "fullReply": "Thanks for flagging this. I\u2019m sorry you\u2019re dealing with this billing issue. To investigate and move this forward quickly, please reply with your order number and the email used for the purchase. I can then confirm the charge details and share the next steps.",
+        "forbid": [
+          "issue_refund_without_verification"
+        ]
+      },
+      "workflow": {
+        "flowName": "intercom-billing-refund-investigation",
+        "requiredParams": [
+          "conversationUrl",
+          "customerEmail"
+        ],
+        "optionalParams": [
+          "orderId"
+        ]
+      }
+    },
+    {
+      "id": "shipping.delivery_issue",
+      "title": "Shipping: Delivery delay or missing package",
+      "summary": "Customer reports missing/late order or tracking issue.",
+      "priority": "high",
+      "tags": [
+        "shipping",
+        "delivery",
+        "order"
+      ],
+      "matchers": {
+        "subjectRegex": [
+          "tracking",
+          "delivery",
+          "shipping",
+          "late",
+          "not\\s+received"
+        ],
+        "bodyRegex": [
+          "tracking",
+          "not\\s+received",
+          "where\\s+is\\s+my",
+          "delivery",
+          "order\\s+status",
+          "delayed",
+          "package"
+        ],
+        "keywords": [
+          "tracking",
+          "delivery",
+          "shipment",
+          "package",
+          "order",
+          "carrier",
+          "not delivered"
+        ],
+        "negativeSignals": [
+          "billing",
+          "refund"
+        ]
+      },
+      "response": {
+        "tone": "empathetic",
+        "shortReply": "Thanks for the shipping update \u2014 I\u2019m checking your order status now. Please share the order number so I can confirm the latest tracking details.",
+        "fullReply": "Sorry for the delay. I\u2019m checking this now and can help track down what happened. Share your order number and we\u2019ll confirm the latest shipping status and expected delivery update.",
+        "forbid": []
+      },
+      "workflow": {
+        "flowName": "intercom-shipping-status-check",
+        "requiredParams": [
+          "conversationUrl",
+          "customerEmail"
+        ],
+        "optionalParams": [
+          "orderId"
+        ]
+      }
+    },
+    {
+      "id": "account.security_or_login",
+      "title": "Account: Security or login",
+      "summary": "Customer needs login reset, suspicious sign-in, or account access help.",
+      "priority": "high",
+      "tags": [
+        "account",
+        "login",
+        "security"
+      ],
+      "matchers": {
+        "subjectRegex": [
+          "login",
+          "signin",
+          "password",
+          "account\\s+access",
+          "security",
+          "suspicious"
+        ],
+        "bodyRegex": [
+          "can't\\s+log\\s+in",
+          "cannot\\s+login",
+          "forgot\\s+password",
+          "reset\\s+password",
+          "suspicious",
+          "account\\s+locked",
+          "sign in"
+        ],
+        "keywords": [
+          "password",
+          "reset",
+          "login",
+          "account",
+          "two factor",
+          "suspicious",
+          "unlock"
+        ],
+        "negativeSignals": [
+          "billing",
+          "refund",
+          "shipping"
+        ]
+      },
+      "response": {
+        "tone": "neutral",
+        "shortReply": "Got it \u2014 I can help with account access. For safety, please never share your password here. I can guide you through a reset from the sign-in page.",
+        "fullReply": "Thanks for reaching out about account access. I can help you recover your account. For security, please do not share your password. If you want, I can walk you through a secure password reset and verify the account ownership details together.",
+        "forbid": [
+          "provide_password"
+        ]
+      },
+      "workflow": {
+        "flowName": "intercom-account-access-check",
+        "requiredParams": [
+          "conversationUrl"
+        ],
+        "optionalParams": [
+          "customerEmail"
+        ]
+      }
+    },
+    {
+      "id": "subscription.cancellation_request",
+      "title": "Subscription: Cancel request",
+      "summary": "Customer requests cancellation, pause, or downgrade.",
+      "priority": "medium",
+      "tags": [
+        "subscription",
+        "cancel",
+        "plan"
+      ],
+      "matchers": {
+        "subjectRegex": [
+          "cancel",
+          "cancel\\s+subscription",
+          "pause\\s+account",
+          "downgrade"
+        ],
+        "bodyRegex": [
+          "cancel.*plan",
+          "cancel.*subscription",
+          "pause.*account",
+          "delete\\s+account",
+          "downgrade"
+        ],
+        "keywords": [
+          "cancel",
+          "subscription",
+          "downgrade",
+          "close account",
+          "pause",
+          "plan"
+        ],
+        "negativeSignals": [
+          "refund",
+          "shipping"
+        ]
+      },
+      "response": {
+        "tone": "neutral",
+        "shortReply": "I can help with the cancellation request. Please confirm the exact plan and email on the account so I can check your options.",
+        "fullReply": "I understand and can help with your cancellation request. If you confirm the account email and current plan, I can start the cancellation flow and share any retention options if you\u2019d like to review them first.",
+        "forbid": [
+          "cancel_without_auth"
+        ]
+      },
+      "workflow": {
+        "flowName": "intercom-subscription-cancel-review",
+        "requiredParams": [
+          "conversationUrl",
+          "customerEmail"
+        ],
+        "optionalParams": [
+          "planId"
+        ]
+      }
+    },
+    {
+      "id": "generic.unsure",
+      "title": "Unknown / requires clarification",
+      "summary": "Fallback action for ambiguous messages.",
+      "priority": "low",
+      "tags": [
+        "triage",
+        "review"
+      ],
+      "matchers": {
+        "subjectRegex": [],
+        "bodyRegex": [],
+        "keywords": [],
+        "negativeSignals": []
+      },
+      "response": {
+        "tone": "neutral",
+        "shortReply": "Thanks for your message. Could you share a bit more detail about the issue and any order or account number so I can route this correctly?",
+        "fullReply": "Thanks for reaching out. To make sure we handle this correctly, please share the affected order number or account email and a short description of what happened. I\u2019ll route this to the right queue right away.",
+        "forbid": []
+      },
+      "workflow": {
+        "flowName": null,
+        "requiredParams": [
+          "conversationUrl"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "browseruse-agent-bench",
+  "repository": "https://github.com/lexmount/browseruse-agent-bench.git",
+  "commit": "6a0b310928c54fd6fa5a68a37d51bd912d671739",
+  "license": "Apache-2.0",
+  "dataset": "LexBench-Browser"
+}

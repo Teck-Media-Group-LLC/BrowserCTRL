@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Intercom unlabeled composer</title>
+<style>
+body{font:16px system-ui;margin:2rem;max-width:900px}
+button{padding:.5rem;margin:.3rem}
+[hidden]{display:none!important}
+#composer{min-height:4rem;border:1px solid #ccc;padding:.5rem}
+p[data-placeholder]::before{content:attr(data-placeholder);color:#888}
+[data-testid="composer-shell"],[role="log"]{border:1px solid #ccc;padding:1rem;margin-top:1rem}
+</style>
+<header>
+<button type="button" data-testid="dropdown-menu-trigger">Manage</button>
+<button type="button" data-testid="dropdown-menu-trigger">Options</button>
+<button type="button" data-testid="dropdown-menu-trigger">More options</button>
+<button type="button" data-testid="dropdown-menu-trigger">Call</button>
+<button type="button" data-testid="dropdown-menu-trigger">Acme [TEST]</button>
+<button type="button" data-testid="dropdown-menu-trigger">Select</button>
+</header>
+<div data-testid="composer-shell">
+<button type="button" id="mode" data-testid="dropdown-menu-trigger" aria-haspopup="menu">Reply</button>
+<div data-testid="composer-orchestrator">
+<div data-testid="composer-editor-area">
+<div id="composer" contenteditable="true" role="textbox"></div>
+<p data-placeholder="Use CtrlK for shortcuts"></p>
+</div>
+</div>
+<button type="button" id="send" data-testid="send-button" disabled>Send</button>
+<div id="mode-menu" role="menu" hidden>
+<button type="button" role="menuitem" data-testid="mode-reply">Reply</button>
+<button type="button" role="menuitem" data-testid="mode-note">Note</button>
+</div>
+<div role="log" aria-label="Thread" data-testid="thread-log" id="log"></div>
+</div>
+<script>
+const composer = document.querySelector('#composer');
+const send = document.querySelector('#send');
+const mode = document.querySelector('#mode');
+const menu = document.querySelector('#mode-menu');
+const log = document.querySelector('#log');
+const plain = () => (composer.innerText || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+mode.addEventListener('click', () => { menu.hidden = !menu.hidden; });
+for (const item of menu.querySelectorAll('[role="menuitem"]')) item.addEventListener('click', () => {
+  mode.textContent = item.textContent;
+  menu.hidden = true;
+});
+const sync = () => { send.disabled = plain() === ''; };
+// A contenteditable fill can leave a block whose innerText has a trailing newline. The verb checks equals exactly.
+const normalize = () => {
+  const text = plain();
+  if ((composer.innerText || '') !== text) composer.textContent = text;
+  sync();
+};
+composer.addEventListener('input', normalize);
+composer.addEventListener('keyup', normalize);
+send.addEventListener('click', () => {
+  if (send.disabled) return;
+  const text = plain();
+  if (!text) return;
+  const entry = document.createElement('div');
+  entry.textContent = text;
+  log.appendChild(entry);
+  composer.textContent = '';
+  sync();
+});
+</script>

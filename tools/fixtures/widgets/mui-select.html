@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>MUI select shape</title>
+<style>body{margin:16px;font:14px sans-serif}[role="combobox"],[role="option"]{min-width:28px;min-height:28px;display:block}[hidden]{display:none!important}</style>
+<div id="mui-trigger" role="combobox" tabindex="0" aria-haspopup="listbox" aria-expanded="false" data-browserctrl-id="trigger">Choose</div>
+<ul id="menu" role="listbox" hidden>
+  <li role="option" data-browserctrl-id="opt-alpha">Alpha</li>
+  <li role="option" data-browserctrl-id="opt-beta">Beta</li>
+</ul>
+<script>
+// Opens on mousedown, which is what MUI Select listens for. Click alone does not open.
+const trigger = document.getElementById('mui-trigger');
+const menu = document.getElementById('menu');
+trigger.addEventListener('mousedown', function (event) {
+  if (event.button !== 0) return;
+  event.preventDefault();
+  document.body.dataset.openedBy = 'mousedown';
+  menu.hidden = false;
+  trigger.setAttribute('aria-expanded', 'true');
+});
+menu.addEventListener('click', function (event) {
+  const option = event.target.closest('[role="option"]');
+  if (!option) return;
+  const value = (option.textContent || '').trim();
+  trigger.textContent = value;
+  document.body.dataset.chosen = value;
+  menu.hidden = true;
+  trigger.setAttribute('aria-expanded', 'false');
+});
+</script>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Intercom site plugin fixture</title>
+<style>body{font:16px system-ui;margin:2rem;max-width:900px}label,textarea{display:block}textarea{width:100%;height:100px}button,input{padding:.5rem;margin:.3rem}section,ul,[role=log]{border:1px solid #ccc;padding:1rem} [hidden]{display:none!important}</style>
+<section role="region" aria-label="Inbox" data-testid="inbox">
+<h1>Inbox</h1>
+<label>Search conversations <input type="search" role="searchbox" aria-label="Search conversations" data-testid="conversation-search"></label>
+<ul role="list" aria-label="Conversations" data-testid="conversation-list">
+<li><a href="#conversation" data-testid="conversation-row">Alice — Billing</a></li>
+<li><a href="#conversation" data-testid="conversation-row">Bob — Setup</a></li>
+</ul>
+<section id="conversation" role="region" aria-label="Conversation" data-testid="conversation">
+<h2 aria-label="Conversation identity" data-testid="conversation-identity">Alice — Billing</h2>
+<button aria-label="Message type" data-testid="composer-mode">Reply</button>
+<div role="menu" aria-label="Message modes" hidden id="modes">
+<button role="menuitem" data-testid="composer-mode-reply">Reply</button>
+<button role="menuitem" data-testid="composer-mode-note">Note</button>
+</div>
+<label>Message <textarea aria-label="Message" data-testid="composer-text-area"></textarea></label>
+<button data-testid="composer-send">Send</button><button data-testid="composer-add-note" hidden>Add note</button>
+<h3>Replies</h3><div role="log" aria-label="Replies" data-testid="reply-log"></div>
+<h3>Internal notes</h3><div role="log" aria-label="Internal notes" data-testid="note-log"></div>
+</section></section>
+<script>
+const find = name => document.querySelector(`[data-testid="${name}"]`);
+const composer=find('composer-text-area'), menu=document.querySelector('#modes');
+find('composer-mode').onclick=()=>{menu.hidden=!menu.hidden};
+for(const mode of ['reply','note']) find(`composer-mode-${mode}`).onclick=()=>{
+  find('composer-mode').textContent=mode==='reply'?'Reply':'Note'; menu.hidden=true;
+  find('composer-send').hidden=mode!=='reply'; find('composer-add-note').hidden=mode!=='note';
+};
+for(const [button,log] of [['composer-send','reply-log'],['composer-add-note','note-log']])find(button).onclick=()=>{
+  if(!composer.value)return;
+  const entry=document.createElement('div');entry.textContent=composer.value;find(log).appendChild(entry);
+  composer.value='';composer.dispatchEvent(new Event('input',{bubbles:true}));
+};
+find('conversation-search').oninput=()=>{for(const row of document.querySelectorAll('[data-testid="conversation-row"]'))row.parentElement.hidden=!row.textContent.toLowerCase().includes(find('conversation-search').value.toLowerCase())};
+for(const row of document.querySelectorAll('[data-testid="conversation-row"]'))row.onclick=()=>{find('conversation-identity').textContent=row.textContent; composer.value='';find('reply-log').textContent='';find('note-log').textContent=''};
+</script></html>

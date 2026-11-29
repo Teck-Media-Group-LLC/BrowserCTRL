@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Radix menu shape</title>
+<style>body{margin:16px;font:14px sans-serif}button,[role="menuitem"],[role="menuitemradio"]{min-width:28px;min-height:28px}[hidden]{display:none!important}</style>
+<button type="button" id="radix-trigger" data-browserctrl-id="trigger" aria-haspopup="menu" aria-expanded="false" data-radix-collection-item>Open menu</button>
+<div id="menu" role="menu" hidden>
+  <div role="menuitem" data-browserctrl-id="item-one" data-radix-collection-item>One</div>
+  <div role="menuitemradio" data-browserctrl-id="item-two" data-radix-collection-item aria-checked="false">Two</div>
+</div>
+<script>
+// Opens on pointerdown with button 0 and no ctrl, the same gate Radix uses.
+// A click alone does not open. The menu is a body-level portal.
+const trigger = document.getElementById('radix-trigger');
+const menu = document.getElementById('menu');
+trigger.addEventListener('pointerdown', function (event) {
+  if (event.button !== 0 || event.ctrlKey) return;
+  event.preventDefault();
+  document.body.dataset.openedBy = 'pointerdown';
+  menu.hidden = false;
+  trigger.setAttribute('aria-expanded', 'true');
+});
+menu.addEventListener('click', function (event) {
+  const item = event.target.closest('[role="menuitem"], [role="menuitemradio"]');
+  if (!item) return;
+  if (item.getAttribute('role') === 'menuitemradio') item.setAttribute('aria-checked', 'true');
+  document.body.dataset.chosen = (item.textContent || '').trim();
+  menu.hidden = true;
+  trigger.setAttribute('aria-expanded', 'false');
+});
+</script>

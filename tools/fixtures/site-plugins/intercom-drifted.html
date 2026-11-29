@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Intercom site plugin fixture, drifted</title>
+<style>body{font:16px system-ui;margin:2rem;max-width:900px}label,textarea{display:block}textarea{width:100%;height:100px}button,input{padding:.5rem;margin:.3rem}section,ul,[role=log]{border:1px solid #ccc;padding:1rem} [hidden]{display:none!important}</style>
+<section role="region" aria-label="Inbox" data-testid="inbox">
+<h1>Inbox</h1>
+<label>Search conversations <input type="search" role="searchbox" aria-label="Search conversations" data-testid="conversation-search"></label>
+<ul role="list" aria-label="Conversations" data-testid="conversation-list">
+<li><a href="#conversation" data-testid="conversation-row">Alice — Billing</a></li>
+<li><a href="#conversation" data-testid="conversation-row">Bob — Setup</a></li>
+</ul>
+<section id="conversation" role="region" aria-label="Conversation" data-testid="conversation">
+<h2 aria-label="Conversation identity" data-testid="conversation-identity">Alice — Billing</h2>
+<button aria-label="Message type" data-testid="composer-mode">Reply</button>
+<div role="menu" aria-label="Message modes" hidden id="modes">
+<button role="menuitem" data-testid="composer-mode-reply">Reply</button>
+<button role="menuitem" data-testid="composer-mode-note">Note</button>
+</div>
+<label>Reply composer <textarea aria-label="Reply composer" data-testid="composer-input"></textarea></label>
+<button data-testid="composer-submit">Reply now</button>
+<button data-testid="composer-send">Send</button>
+<button data-testid="composer-send">Send</button>
+<button data-testid="composer-add-note" hidden>Add note</button>
+<h3>Replies</h3><div role="log" aria-label="Replies" data-testid="reply-log"></div>
+<h3>Internal notes</h3><div role="log" aria-label="Internal notes" data-testid="note-log"></div>
+</section></section>
+</html>

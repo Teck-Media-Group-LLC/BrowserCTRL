@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Headless UI menu shape</title>
+<style>body{margin:16px;font:14px sans-serif}button,[role="menuitem"]{min-width:28px;min-height:28px}[hidden]{display:none!important}</style>
+<button type="button" id="headlessui-menu-button-1" data-browserctrl-id="trigger" aria-haspopup="menu" aria-expanded="false">Options</button>
+<div id="menu" role="menu" hidden>
+  <button type="button" role="menuitem" data-browserctrl-id="item-archive">Archive</button>
+</div>
+<script>
+// Opens on click, and on ArrowDown, Enter, or Space. Pointerdown alone does not open.
+const trigger = document.getElementById('headlessui-menu-button-1');
+const menu = document.getElementById('menu');
+function open(how) {
+  document.body.dataset.openedBy = how;
+  menu.hidden = false;
+  trigger.setAttribute('aria-expanded', 'true');
+}
+trigger.addEventListener('click', function (event) {
+  if (event.button !== 0) return;
+  open('click');
+});
+trigger.addEventListener('keydown', function (event) {
+  if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') open('keyboard');
+});
+menu.addEventListener('click', function (event) {
+  const item = event.target.closest('[role="menuitem"]');
+  if (!item) return;
+  document.body.dataset.chosen = (item.textContent || '').trim();
+  menu.hidden = true;
+  trigger.setAttribute('aria-expanded', 'false');
+});
+</script>

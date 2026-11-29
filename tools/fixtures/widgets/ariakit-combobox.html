@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Ariakit combobox shape</title>
+<style>body{margin:16px;font:14px sans-serif}[role="option"]{min-width:28px;min-height:28px}[hidden]{display:none!important}</style>
+<input id="combo" role="combobox" aria-expanded="false" aria-controls="menu" data-browserctrl-id="trigger" placeholder="Search fruit">
+<div id="menu" role="listbox" hidden>
+  <div role="option" data-browserctrl-id="opt-apple">Apple</div>
+  <div role="option" data-browserctrl-id="opt-pear">Pear</div>
+</div>
+<script>
+// Opens on click. Choosing an option writes the input value.
+const combo = document.getElementById('combo');
+const menu = document.getElementById('menu');
+combo.addEventListener('click', function () {
+  document.body.dataset.openedBy = 'click';
+  menu.hidden = false;
+  combo.setAttribute('aria-expanded', 'true');
+});
+menu.addEventListener('click', function (event) {
+  const option = event.target.closest('[role="option"]');
+  if (!option) return;
+  combo.value = (option.textContent || '').trim();
+  combo.dispatchEvent(new Event('input', { bubbles: true }));
+  document.body.dataset.chosen = combo.value;
+  menu.hidden = true;
+  combo.setAttribute('aria-expanded', 'false');
+});
+</script>
